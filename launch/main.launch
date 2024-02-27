@@ -1,0 +1,6 @@
+<launch>
+    <node pkg="rec_gripper_rgmc" type="rec_suction_main" name="rec_suction_main" launch-prefix="ethercat_grant" output="screen"/>
+    <node pkg="rec_gripper_rgmc" type="rec_finger_rotation" name="rec_finger_rotation" output="screen"/>
+    <node pkg="rec_gripper_rgmc" type="command_bridge" name="command_bridge" output="screen"/>
+    <node pkg="rec_gripper_rgmc" type="serial_node.py" name="serial_node" output="screen"/>
+</launch>

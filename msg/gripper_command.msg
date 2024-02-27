@@ -1,0 +1,8 @@
+int32 suction_stroke
+int32 suction_operation
+int32 finger_rotation
+int32 grasping_width
+int32 suction_check
+int32 suction_operation_check
+int32 rotation_check
+int32 grasping_check

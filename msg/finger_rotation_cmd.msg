@@ -1,0 +1,4 @@
+time stamp
+int32 operating_mode
+int32 finger_rotation_cmd
+int32 finger_rotation_check

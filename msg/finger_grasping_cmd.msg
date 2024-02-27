@@ -1,0 +1,4 @@
+int16 grasping_width
+int16 suction_operating
+int16 grasping_check
+int16 suction_operating_check
