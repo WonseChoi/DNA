@@ -11,7 +11,7 @@ namespace yoon_indy7_traj
     {
 
         double sampling_time = 0.001;
-        double const_alpha;
+        // double const_alpha;
         double status;
         
         private:
@@ -19,8 +19,10 @@ namespace yoon_indy7_traj
             double y_sign, th_b, th_fb;
             double init_an, final_an;
         public:
-            double target_jvel = 0.05; // rad/s
-            double target_jacc = 0.05; // rad/s^2
+
+            double const_alpha; // private(original)
+            double target_jvel = 0.20; // rad/s
+            double target_jacc = 0.25; // rad/s^2
             void movj_init(const double init_val, const double final_val);
             
             double indy7_movj(const int counter, double& out_th);

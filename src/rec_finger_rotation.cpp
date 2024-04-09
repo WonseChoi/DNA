@@ -4,7 +4,8 @@
 
 // subscriber
 
-const char* port_name = "/dev/ttyUSB0";
+// const char* port_name = "/dev/ttyUSB0";
+const char* port_name = "/dev/ttyUSB1";
 int baud_rate = 57600;
 int dxl_id;
 int loop = 1;
@@ -56,7 +57,8 @@ int main(int argc, char **argv){
 	// 	dxl_id = atoi(argv[3]);
 	// }
 
-	port_name = "/dev/ttyUSB0";
+	// port_name = "/dev/ttyUSB0";
+	port_name = "/dev/ttyUSB1";
 	baud_rate = 57600;
 	dxl_id = 2;
 	
@@ -142,12 +144,12 @@ int main(int argc, char **argv){
 			{
 				finger_rotation_cmd_return_msg.finger_rotation_check = 2;
 				finger_rotation_command_return_pub.publish(finger_rotation_cmd_return_msg);
-				printf("&&&&&&&&&&&&&&&&&&&&&&returning command&&&&&&&&&&&&&&&&&&&&&&");
+				printf("\n returning command");
 				command_flag = 2;
 			}
 			else
 			{
-				printf("NOT NOT NOT returning command&&&&&&&&&&&&&&&&&&&&&&");
+				printf("\n returning command");
 				printf("%d", command_flag);
 			}
 		}
@@ -163,7 +165,7 @@ int main(int argc, char **argv){
 		  }
 
 		time_stamp = time_stamp + 1;
-		printf("[%.1f]\t",time_stamp);
+		printf("\e[37;1m [%.1f]\t",time_stamp);
 		printf("Present_Current : %d\t", (int32_t)get_data);
 		printf("Present_Position : %d\n", (int32_t)get_data2);
 		// r_msg1.current = (int32_t)get_data;

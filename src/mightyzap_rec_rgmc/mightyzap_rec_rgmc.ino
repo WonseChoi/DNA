@@ -76,7 +76,7 @@ void setup(){
   nh.subscribe(sub);
   Serial.begin(57600);
   
-  servo.attach(10); //attach it to pin 10
+  servo.attach(7); //attach it to pin 10
   servo.writeMicroseconds(1000);
 
 //  pinMode(13,OUTPUT);

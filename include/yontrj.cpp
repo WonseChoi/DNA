@@ -7,7 +7,7 @@ namespace yoon_indy7_traj
 
 
         this->status = 1;
-        this->const_alpha = 1;
+        this->const_alpha = 0.6;
 
         this->init_an = init_val;
         this->final_an = final_val;

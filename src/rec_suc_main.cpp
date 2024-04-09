@@ -244,6 +244,10 @@ float PControl4I[NUM_ELMO_DRIVER ] = {0, };
 float IControl4I[NUM_ELMO_DRIVER ] = {0, };
 float DControl4I[NUM_ELMO_DRIVER ] = {0, };
 
+double* pPC = NULL;
+double* pIC = NULL;
+double* pDC = NULL;
+
 int32_t target_torque[NUM_ELMO_DRIVER] = {0,};	
 int32_t target_pos[NUM_ELMO_DRIVER] = {0,};
 
@@ -455,20 +459,22 @@ void print_run(void *arg)
 
 			for (int i = 0; i < NUM_ELMO_DRIVER; i++)
 			{
-				rt_printf("\n\e[32;1m \t [Slave %d] \t PID value: %d \t {targetPos: %d} \t Pos: %d \t Vel: %d  \e[0m", i, ActualTor[i], target_Position[i], ActualPos[i], ActualVel[i]); // AuxiliaryPositionActualValue[i]
-				rt_printf("\n\e[32;1m \t current: %d \t error: %f \t errorprevious %f \t \e[0m", CurrentActualValue[i], error[i], errorPrevious[i]);
-				rt_printf("\n\e[32;1m \t {init_const %d} \t ActualPos: %d \t [Fake_position: %d]", initializing_constant[i], ActualPos[i], fake_real_position[i]);
-				rt_printf("\n\e[32;1m \t modenum %d \t init_flag %d ", cm_mode, init_flag);
+				rt_printf("\n\e[32;1m \t [Slave %d] \t PID value: %d \t {targetPos: %d} \e[0m", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
+				rt_printf("\n\e[32;1m \t current: %d \t error: %f \t errorprevious(ActualVel) %d \t \e[0m", CurrentActualValue[i], error[i], ActualVel[i]);
+				rt_printf("\n\e[32;1m \t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d] \e[0m", ActualPos[i], initializing_constant[i], fake_real_position[i]);
+				rt_printf("\n\e[32;1m \t mode_num %d \t init_flag %d \e[0m", cm_mode, init_flag);
+				rt_printf("\n\e[33;1m \t error %f \t PControl %f \t IControl %f \t DControl %f \e[0m", error[i], PControl[i], IControl[i], DControl[i]);
 				// rt_printf("\n\e[32;1m \t testnum %d prev_fpos0 %d fpos0 %d " ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
 				rt_printf("\n");
 
 				fprintf(isData1, "\n f_pos: %d \t prev_f_pos %d \t cm_flag_1: %d \n", f_pos[0], prev_f_pos[0], cm_flag_1);
 
-				fprintf(isData1, "\n\t [Slave %d] \t PID value: %d \t targetPos: %d \t Pos: %d \t Vel: %d ", i, ActualTor[i], target_Position[i], ActualPos[i], ActualVel[i]); // AuxiliaryPositionActualValue[i]
-				fprintf(isData1, "\n\t current: %d \t error: %f \t errorprevious %f \t ", CurrentActualValue[i], error[i], errorPrevious[i]);
-				fprintf(isData1, "\n\t init_const %d \t ActualPos: %d \t Fake_position: %d", initializing_constant[i], ActualPos[i], fake_real_position[i]);
-				fprintf(isData1, "\n\t modenum %d \t init_flag %d ", cm_mode, init_flag);
-				fprintf(isData1, "\n\t testnum %d prev_fpos0 %d fpos0 %d " ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
+				fprintf(isData1, "\n\t [Slave %d] \t PID value: %d \t {targetPos: %d}", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
+				fprintf(isData1, "\n\t current: %d \t error: %f \t errorprevious(ActualVel) %d", CurrentActualValue[i], error[i], ActualVel[i]);
+				fprintf(isData1, "\n\t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d]", ActualPos[i], initializing_constant[i], fake_real_position[i]);
+				fprintf(isData1, "\n\t mode_num %d \t init_flag %d ", cm_mode, init_flag);
+				fprintf(isData1, "\n\t error %f \t PControl %f \t IControl %f \t DControl %f", error[i], PControl[i], IControl[i], DControl[i]);
+				fprintf(isData1, "\n\t testnum %d prev_fpos0 %d fpos0 %d ", cm_flag_1,prev_f_pos[0],f_pos[0]);
 				fprintf(isData1, "\n");
 			}
 
@@ -489,6 +495,8 @@ void signal_handler(int sig)
 	rt_task_delete(&ecat_ch);
 
 	rt_task_delete(&print_task);
+
+	exit(true);
     run = 0;
 }
 
@@ -500,8 +508,10 @@ void all_stop()
 
 void suction_trj_length(int length)
 {
-	int maximum_length = 2000;
-	int minimum_length = -600;
+	int maximum_length = 200;
+	int minimum_length = -60;
+
+	// printf("-----------------length: %d", length);
 
 	if (length < minimum_length || length > maximum_length)
 	{
@@ -516,7 +526,8 @@ void suction_trj_length(int length)
 
 		// else
 		// {
-		f_pos[0] = length * 12; //-> 1rev 24cnt but 2x moving
+		f_pos[0] = length * 12; //-> 1rev 24cnt but 2x moving 
+		// 240409 120cnt???
 		// prev_length = length; // why use this?
 		// }
 	}
@@ -619,6 +630,16 @@ void suction_operation(int op_mode)
 			jtraj_counter[0] = 0;
 			jtraj_active[0] = 0;
 			// ROS_INFO("Command initialized");
+			
+			if (fabs(jtraj_final_an - jtraj_init_an) < 700)
+			{
+				J_traj_m1.const_alpha = 0.1;
+			}
+			else
+			{
+				J_traj_m1.const_alpha = 0.8;
+			}
+
 			J_traj_m1.target_jacc = 40000;							  // cnt/s^2 -> if target pos too low -> then need to decrease!!
 			J_traj_m1.movj_init(jtraj_init_an[0], jtraj_final_an[0]); // output: parameter init
 																	  // ROS_INFO("%f, %f, %d",jtraj_init_an[i],jtraj_final_an[i],jtraj_counter[i]);
@@ -671,9 +692,13 @@ void position_trj_pid(int axis, int t_pos)
 	TargetTor[axis] = target_torque[axis];
 
 	// dead zone?
-	if (fabs(error[0]) < 10)
+	if (fabs(error[0]) < 20)
 	{
-		TargetTor[0] = 0;
+		IControl[axis] -= Ki_trj[axis] * error[axis] * 0.001;
+		if (fabs(error[0]) < 10)
+		{
+			TargetTor[0] = 0;
+		}
 	}
 }
 
