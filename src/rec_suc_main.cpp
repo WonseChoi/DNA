@@ -88,6 +88,16 @@
 //  trajectory_issac + yoon 
 #include "yontrj.h"
 
+// Force control
+#include "rec_gripper_rgmc/ftsensorMsg.h"
+#include "Yoon_force_control.h"
+float Fx;
+float Fy;
+float Fz;
+float *pFx = &Fx;
+float *pFy = &Fy;
+float *pFz = &Fz;
+
 
 int expectedWKC;
 boolean needlf;
@@ -144,6 +154,8 @@ uint8_t 	ModeOfOperation[NUM_ELMO_DRIVER ] = {0,};
 uint16_t	MaxTorque[NUM_ELMO_DRIVER ] = {0,};
 uint16_t	ControlWord[NUM_ELMO_DRIVER ] = {0,};
 int32_t		DigitalOutputs[NUM_ELMO_DRIVER ] = {0,};
+
+int16_t *pTargetTor=NULL;
 
 // uint8_t     OutputByte0000[NUM_HMS_ANYBUS] = {1,}; //CAN DATA 1
 // uint8_t     OutputByte0001[NUM_HMS_ANYBUS] = {3,}; //CAN DATA 2
@@ -255,6 +267,17 @@ int target_torque4I[NUM_ELMO_DRIVER] = {0,};
 
 //variable set for trajectory
 yoon_indy7_traj::Y_indy7_movj J_traj_m1;
+Yoon_force_control Force_1D_control;
+double ft_output_cnt;
+int ft_init_flag = 0;
+int ft_weight_flag =0;
+double pr_cnt =  0.0;
+double Fz_init = 0.0;
+double SW_forceM;
+double SW_forceD;
+double SW_forceK;
+
+
 
 int f_pos[] = {0,};
 int prev_f_pos[] = {0,};
@@ -294,6 +317,7 @@ void suction_trj_length(int length); //output: f_pos [0];
 void suction_operation(int op_mode); //output: torque
 void initialization();
 FILE *isData1, *isData2, *isData3, *isData4;
+FILE *isData_Fz, *isData_xc, *isData_error, *isData_Torque, *isData_pr_cnt;
 
 
 // ros::NodeHandle nh;
@@ -316,6 +340,7 @@ class RosNodeClass
 			//sub_target_Position = nh.subscribe("target_Position", 10, &RosNodeClass::currentControlCallback, this);
 			//sub_angle_of_rotation = nh.subscribe("angle_of_rotation", 10, &RosNodeClass::angleofrotationCallback, this);
 			suction_command_sub = nh.subscribe("suction_command", 10, &RosNodeClass::suction_cmd_Callback, this);
+			ftsensor_sub = nh.subscribe("ftsensor", 10, &RosNodeClass::ftsensor_Callback, this);
 			// suction_command_done_pub = nh.advertise<std_msgs::Int16>("suction_cmd_done", 100, this);
 			// suction_command_return_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_cmd_return", 100);
 			suction_command_return_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_return_cmd", 100);
@@ -340,6 +365,19 @@ class RosNodeClass
 			fprintf(isData1, "cm_mode: %d \t cm_length: %d \n", cm_mode, cm_length);
 		}
 
+		void ftsensor_Callback(const rec_gripper_rgmc::ftsensorMsg::ConstPtr &msg)
+		{
+			Fx = msg->Fx;
+			Fy = msg->Fy;
+			Fz = msg->Fz;
+
+			pFx = &Fx;
+			pFy = &Fy;
+			pFz = &Fz;
+			
+			// rt_printf("Fx: %f \t Fy: %f \t Fz: %f \n", Fx, Fy, Fz);
+		}
+
 		ros::Publisher suction_command_return_pub;
 
 	private: 
@@ -350,6 +388,7 @@ class RosNodeClass
 		ros::Subscriber sub_initializing;
 		ros::Subscriber sub_angle_of_rotation;
 		ros::Subscriber suction_command_sub;
+		ros::Subscriber ftsensor_sub;
 		
 };
 
@@ -417,6 +456,7 @@ void my_task_proc(void *arg)
 				RosNodepub.suction_return_cmd_msg.check = 2;
 				RosNodepub.suction_command_return_pub.publish(RosNodepub.suction_return_cmd_msg);
 			}
+
 			RosNodepub.suction_return_cmd_msg.check = 0;
 		}
 
@@ -441,7 +481,10 @@ void print_run(void *arg)
 	int count = 0;
 	unsigned int NumSlaves = 0, masterState = 0, slaveState = 0;
 
-	rt_task_set_periodic(NULL, TM_NOW, (int)ms(300));
+	pTargetTor = &TargetTor[0];
+
+	// rt_task_set_periodic(NULL, TM_NOW, (int)ms(300));
+	rt_task_set_periodic(NULL, TM_NOW, (int)ms(100));
 
 	while (1)
 	{
@@ -464,18 +507,21 @@ void print_run(void *arg)
 				rt_printf("\n\e[32;1m \t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d] \e[0m", ActualPos[i], initializing_constant[i], fake_real_position[i]);
 				rt_printf("\n\e[32;1m \t mode_num %d \t init_flag %d \e[0m", cm_mode, init_flag);
 				rt_printf("\n\e[33;1m \t error %f \t PControl %f \t IControl %f \t DControl %f \e[0m", error[i], PControl[i], IControl[i], DControl[i]);
+				rt_printf("\n\e[33;1m \t pTargetTor: %f \t Force_1D_control.xc: %f\e[0m", *pTargetTor,Force_1D_control.xc);
 				// rt_printf("\n\e[32;1m \t testnum %d prev_fpos0 %d fpos0 %d " ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
 				rt_printf("\n");
 
-				fprintf(isData1, "\n f_pos: %d \t prev_f_pos %d \t cm_flag_1: %d \n", f_pos[0], prev_f_pos[0], cm_flag_1);
+				// fprintf(isData1, "\n f_pos: %d \t prev_f_pos %d \t cm_flag_1: %d \n", f_pos[0], prev_f_pos[0], cm_flag_1);
 
-				fprintf(isData1, "\n\t [Slave %d] \t PID value: %d \t {targetPos: %d}", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
-				fprintf(isData1, "\n\t current: %d \t error: %f \t errorprevious(ActualVel) %d", CurrentActualValue[i], error[i], ActualVel[i]);
-				fprintf(isData1, "\n\t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d]", ActualPos[i], initializing_constant[i], fake_real_position[i]);
-				fprintf(isData1, "\n\t mode_num %d \t init_flag %d ", cm_mode, init_flag);
-				fprintf(isData1, "\n\t error %f \t PControl %f \t IControl %f \t DControl %f", error[i], PControl[i], IControl[i], DControl[i]);
-				fprintf(isData1, "\n\t testnum %d prev_fpos0 %d fpos0 %d ", cm_flag_1,prev_f_pos[0],f_pos[0]);
-				fprintf(isData1, "\n");
+				// fprintf(isData1, "\n\t [Slave %d] \t PID value: %d \t {targetPos: %d}", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
+				// fprintf(isData1, "\n\t current: %d \t error: %f \t errorprevious(ActualVel) %d", CurrentActualValue[i], error[i], ActualVel[i]);
+				// fprintf(isData1, "\n\t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d]", ActualPos[i], initializing_constant[i], fake_real_position[i]);
+				// fprintf(isData1, "\n\t mode_num %d \t init_flag %d ", cm_mode, init_flag);
+				// fprintf(isData1, "\n\t error %f \t PControl %f \t IControl %f \t DControl %f", error[i], PControl[i], IControl[i], DControl[i]);
+				// fprintf(isData1, "\n\t testnum %d prev_fpos0 %d fpos0 %d ", cm_flag_1,prev_f_pos[0],f_pos[0]);
+				// fprintf(isData1, "\n\t pTargetTor %d Force_1D_control.xc %f", *pTargetTor, Force_1D_control.xc);
+
+				// fprintf(isData1, "\n");
 			}
 
 			rt_printf("\n");
@@ -610,6 +656,7 @@ void suction_operation(int op_mode)
 	else if (op_mode == 111 && cm_check == 1)
 	{
 		suction_trj_length(cm_length); // output: f_pos[0]
+		ft_init_flag = 0;
 
 		if (f_pos[0] == prev_f_pos[0])
 		{
@@ -631,16 +678,23 @@ void suction_operation(int op_mode)
 			jtraj_active[0] = 0;
 			// ROS_INFO("Command initialized");
 			
-			if (fabs(jtraj_final_an - jtraj_init_an) < 700)
+			if (fabs(jtraj_final_an - jtraj_init_an) < 300)
+			{
+				J_traj_m1.const_alpha = 0;
+				J_traj_m1.target_jacc = 100000;
+			}
+			else if (fabs(jtraj_final_an - jtraj_init_an) > 300 && fabs(jtraj_final_an - jtraj_init_an) < 700)
 			{
 				J_traj_m1.const_alpha = 0.1;
+				J_traj_m1.target_jacc = 60000;
 			}
 			else
 			{
 				J_traj_m1.const_alpha = 0.8;
+				J_traj_m1.target_jacc = 40000;
 			}
 
-			J_traj_m1.target_jacc = 40000;							  // cnt/s^2 -> if target pos too low -> then need to decrease!!
+			// J_traj_m1.target_jacc = 40000;							  // cnt/s^2 -> if target pos too low -> then need to decrease!!
 			J_traj_m1.movj_init(jtraj_init_an[0], jtraj_final_an[0]); // output: parameter init
 																	  // ROS_INFO("%f, %f, %d",jtraj_init_an[i],jtraj_final_an[i],jtraj_counter[i]);
 		}
@@ -662,12 +716,77 @@ void suction_operation(int op_mode)
 		// 	suction_command_done_pub.publish(suction_cmd_done_msg);
 		// }
 	}
+	else if (op_mode == 222 && cm_check == 1)
+	{
+		if(cm_length > 300)
+		{
+			cm_length = 300;
+		}
+		if(cm_length < -300)
+		{
+			cm_length = -300;
+		}
+
+		TargetTor[0] = cm_length;
+
+	}
+	// else if (op_mode == 333 && cm_check == 1)
+	else if (op_mode == 333)
+	{
+		
+		// while (ft_weight_flag != 100)
+		// {
+		// 	ft_weight_flag = ft_weight_flag + 1;
+		// 	Fz_init = Fz;
+
+		// 	printf("Fz_init: %f, ft_weight_flag: %d\n", Fz_init, ft_weight_flag);
+		// }
+		// // if (ft_weight_flag != 50)
+		// // {
+		// // 	if (ft_weight_flag == 50)
+		// // 	{
+
+		// // 	}
+		// }
+		// if (ft_weight_flag == 100)
+		// {
+
+			if (ft_init_flag == 0)
+			{
+				SW_forceM = 0.0005;
+				// SW_forceK = 0.004;
+				SW_forceK = 0.0;
+				// SW_forceD = 2*sqrt(SW_forceM*SW_forceK);
+				SW_forceD = 0.008;
+
+
+				Force_1D_control.adm_1D_MDK(SW_forceM, SW_forceD, SW_forceK);
+				pr_cnt =  (double)IcrePos[0];
+				Force_1D_control.adm_1D_init(-pr_cnt, 0.0, 0.001);
+				ft_init_flag = 1;
+			}
+			else
+			{
+				ft_output_cnt = Force_1D_control.adm_1D_control((double)0,(double)0, Fz-Fz_init);
+				// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
+				// printf("ft_output_cnt: %f \t Fz:%f \t pFz: %f \t Fz_init: %f\n", ft_output_cnt, Fz, *pFz, Fz_init);
+			}
+		// }
+
+		position_trj_pid(0, ft_output_cnt);
+
+		// Force_1D_control.adm_1D_init(0-Hadm_pos_cmd(i),0-Hadm_FT_data(i),dt);
+		// ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz);
+		// ft_output_cnt = Force_1D_control.adm_1D_control(0,(double)0, Fz);
+		// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
+	}
 }
 
 void position_trj_pid(int axis, int t_pos)
 {	
 	float Kp_trj[] = {25, }; // belt 19	 	50
-	float Ki_trj[] = {0.16,}; // belt 10		107
+	// float Ki_trj[] = {0.16,}; // belt 10		107
+	float Ki_trj[] = {0.0,}; // belt 10		107
 	float Kd_trj[] = {1,}; // belt 0.65	1.8
 	float PControl_trj[] = {0,};
 	float IControl_trj[] = {0,};
@@ -691,19 +810,30 @@ void position_trj_pid(int axis, int t_pos)
 	}
 	TargetTor[axis] = target_torque[axis];
 
+	// printf("TargetTor: %d", TargetTor[0]);
+
+	fprintf(isData_Fz, "\n\t Fz: %f", Fz);
+	fprintf(isData_xc, "\n\t xc: %f", Force_1D_control.xc);
+	fprintf(isData_error, "\n\t error: %f", error[0]);
+	fprintf(isData_Torque, "\n\t TargetTor: %d",*pTargetTor);
+	fprintf(isData_pr_cnt, "\n\t pr_cnt: %d",IcrePos[0]);
+
 	// dead zone?
 	if (fabs(error[0]) < 20)
 	{
-		IControl[axis] -= Ki_trj[axis] * error[axis] * 0.001;
-		if (fabs(error[0]) < 10)
-		{
-			TargetTor[0] = 0;
-		}
+		// IControl[axis] -= Ki_trj[axis] * error[axis] * 0.001;
+		// if (fabs(error[0]) < 10)
+		// {
+		// 	TargetTor[0] = 0;
+		// }
+		TargetTor[0] = 0;
 	}
 }
 
 void ecatcheck(void *ptr)
 {
+	// rt_task_set_periodic(NULL, TM_NOW, (int)ms(1));
+
 	int slave;
 
 	while (1)
@@ -775,6 +905,7 @@ void ecatcheck(void *ptr)
 				printf(".");
 		}
 		usleep(250);
+		// rt_task_wait_period(NULL); // wait for next cycle
 	}
 }
 
@@ -785,6 +916,12 @@ int main(int argc, char **argv)
 	RosNodeClass RosNode;
 
     ros::NodeHandle nh;
+
+	// Force_1D_control.adm_1D_MDK(SW_forceM,SW_forceD,SW_forceK);
+	// // Force_1D_control.adm_1D_init(0-Hadm_pos_cmd(i),0-Hadm_FT_data(i),dt);
+	// Force_1D_control.adm_1D_init(0.0, 0.0, 0.001);
+
+	// Hadm_pos_cmd(i)=Force_1D_control.adm_1D_control((double)0,(double)0, Hadm_FT_data(i));
 
 	// ros::Publisher suction_command_return_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_return_cmd", 100);
 
@@ -800,7 +937,11 @@ int main(int argc, char **argv)
 	rt_task_create(&ecat_ch, "ecat_check_task", 0, 99, 0);
 	rt_task_start(&ecat_ch, &ecatcheck, NULL);
 
-	isData1 = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/isdata1.txt", "wt");
+	isData_Fz = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_Fz.txt", "wt");
+	isData_xc = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_xc.txt", "wt");
+	isData_error = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_error.txt", "wt");
+	isData_Torque = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_Torque.txt", "wt");
+	isData_pr_cnt = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_pr_cnt.txt", "wt");
 	// isData1 = fopen("isdata1.txt","wt");
 	// isData2 = fopen("isdata2.txt","wt");
 	// isData3 = fopen("isdata3.txt","wt");
@@ -836,9 +977,14 @@ int main(int argc, char **argv)
 	}
 	rt_task_start(&print_task, &print_run, NULL);
 
-	while (run)
+	char key_MODE=0;
+	while (key_MODE=getchar())
 	{
-		sched_yield();
+		if(key_MODE == 'a')
+		{sched_yield();}
+		else if(key_MODE == 'q')
+		{break;}
+		
 	}
 
 	printf("Deleting realtime task...\n");

@@ -1,0 +1,903 @@
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -5 	 {targetPos: 0}
+	 current: -5 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 6 	 {targetPos: 0}
+	 current: 6 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -5 	 {targetPos: 0}
+	 current: -5 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -10 	 {targetPos: 0}
+	 current: -10 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -5 	 {targetPos: 0}
+	 current: -5 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 0 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: 0.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 0 	 init_flag 1 
+	 error 0.000000 	 PControl 0.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 0 prev_fpos0 0 fpos0 0 
+cm_mode: 111 	 cm_length: 20 
+cm_mode: 111 	 cm_length: 20 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 313 	 {targetPos: 14}
+	 current: 313 	 error: 14.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 5 	 {init_const 5} 	 [Fake_real_position: 0]
+	 mode_num 111 	 init_flag 1 
+	 error 14.000000 	 PControl 350.000000 	 IControl 0.000000 	 DControl 0.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 168 	 {targetPos: 118}
+	 current: 168 	 error: 20.000000 	 errorprevious(ActualVel) 425
+	 ActualPos: 103 	 {init_const 5} 	 [Fake_real_position: 98]
+	 mode_num 111 	 init_flag 1 
+	 error 20.000000 	 PControl 500.000000 	 IControl 0.461280 	 DControl 425.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 153 	 {targetPos: 222}
+	 current: 153 	 error: 19.000000 	 errorprevious(ActualVel) 421
+	 ActualPos: 208 	 {init_const 5} 	 [Fake_real_position: 203]
+	 mode_num 111 	 init_flag 1 
+	 error 19.000000 	 PControl 475.000000 	 IControl 0.800480 	 DControl 421.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 239}
+	 current: -3 	 error: 6.000000 	 errorprevious(ActualVel) 5
+	 ActualPos: 238 	 {init_const 5} 	 [Fake_real_position: 233]
+	 mode_num 111 	 init_flag 1 
+	 error 6.000000 	 PControl 150.000000 	 IControl 0.819680 	 DControl 5.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 239}
+	 current: 2 	 error: 6.000000 	 errorprevious(ActualVel) 2
+	 ActualPos: 238 	 {init_const 5} 	 [Fake_real_position: 233]
+	 mode_num 111 	 init_flag 1 
+	 error 6.000000 	 PControl 150.000000 	 IControl 0.819680 	 DControl 2.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 239}
+	 current: 0 	 error: 6.000000 	 errorprevious(ActualVel) 1
+	 ActualPos: 238 	 {init_const 5} 	 [Fake_real_position: 233]
+	 mode_num 111 	 init_flag 1 
+	 error 6.000000 	 PControl 150.000000 	 IControl 0.819680 	 DControl 1.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+
+ f_pos: 240 	 prev_f_pos 240 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 6 	 {targetPos: 239}
+	 current: 6 	 error: 6.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 238 	 {init_const 5} 	 [Fake_real_position: 233]
+	 mode_num 111 	 init_flag 1 
+	 error 6.000000 	 PControl 150.000000 	 IControl 0.819680 	 DControl 0.000000
+	 testnum 555 prev_fpos0 240 fpos0 240 
+cm_mode: 111 	 cm_length: 0 
+cm_mode: 111 	 cm_length: 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -110 	 {targetPos: 155}
+	 current: -110 	 error: -20.000000 	 errorprevious(ActualVel) -295
+	 ActualPos: 180 	 {init_const 5} 	 [Fake_real_position: 175]
+	 mode_num 111 	 init_flag 1 
+	 error -20.000000 	 PControl -500.000000 	 IControl 0.540800 	 DControl -295.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -174 	 {targetPos: 54}
+	 current: -174 	 error: -20.000000 	 errorprevious(ActualVel) -383
+	 ActualPos: 79 	 {init_const 5} 	 [Fake_real_position: 74]
+	 mode_num 111 	 init_flag 1 
+	 error -20.000000 	 PControl -500.000000 	 IControl -0.407360 	 DControl -383.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -6 	 {targetPos: 0}
+	 current: -6 	 error: -8.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 13 	 {init_const 5} 	 [Fake_real_position: 8]
+	 mode_num 111 	 init_flag 1 
+	 error -8.000000 	 PControl -200.000000 	 IControl -0.938080 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -8.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 13 	 {init_const 5} 	 [Fake_real_position: 8]
+	 mode_num 111 	 init_flag 1 
+	 error -8.000000 	 PControl -200.000000 	 IControl -0.938080 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: -8.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 13 	 {init_const 5} 	 [Fake_real_position: 8]
+	 mode_num 111 	 init_flag 1 
+	 error -8.000000 	 PControl -200.000000 	 IControl -0.938080 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: -8.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 13 	 {init_const 5} 	 [Fake_real_position: 8]
+	 mode_num 111 	 init_flag 1 
+	 error -8.000000 	 PControl -200.000000 	 IControl -0.938080 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+cm_mode: 111 	 cm_length: 50 
+cm_mode: 111 	 cm_length: 50 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 13}
+	 current: 3 	 error: 5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 13 	 {init_const 5} 	 [Fake_real_position: 8]
+	 mode_num 111 	 init_flag 1 
+	 error 5.000000 	 PControl 125.000000 	 IControl -0.938080 	 DControl 0.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 127 	 {targetPos: 251}
+	 current: 127 	 error: 37.000000 	 errorprevious(ActualVel) 751
+	 ActualPos: 219 	 {init_const 5} 	 [Fake_real_position: 214]
+	 mode_num 111 	 init_flag 1 
+	 error 37.000000 	 PControl 925.000000 	 IControl 0.714080 	 DControl 751.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 87 	 {targetPos: 489}
+	 current: 87 	 error: 36.000000 	 errorprevious(ActualVel) 763
+	 ActualPos: 458 	 {init_const 5} 	 [Fake_real_position: 453]
+	 mode_num 111 	 init_flag 1 
+	 error 36.000000 	 PControl 900.000000 	 IControl 2.486720 	 DControl 763.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 599}
+	 current: 3 	 error: 1.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 603 	 {init_const 5} 	 [Fake_real_position: 598]
+	 mode_num 111 	 init_flag 1 
+	 error 1.000000 	 PControl 25.000000 	 IControl 3.387680 	 DControl 0.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 599}
+	 current: 0 	 error: 1.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 603 	 {init_const 5} 	 [Fake_real_position: 598]
+	 mode_num 111 	 init_flag 1 
+	 error 1.000000 	 PControl 25.000000 	 IControl 3.387680 	 DControl 0.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 599}
+	 current: 2 	 error: 1.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 603 	 {init_const 5} 	 [Fake_real_position: 598]
+	 mode_num 111 	 init_flag 1 
+	 error 1.000000 	 PControl 25.000000 	 IControl 3.387680 	 DControl 0.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+
+ f_pos: 600 	 prev_f_pos 600 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 599}
+	 current: 1 	 error: 1.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 603 	 {init_const 5} 	 [Fake_real_position: 598]
+	 mode_num 111 	 init_flag 1 
+	 error 1.000000 	 PControl 25.000000 	 IControl 3.387680 	 DControl 0.000000
+	 testnum 555 prev_fpos0 600 fpos0 600 
+cm_mode: 111 	 cm_length: 0 
+cm_mode: 111 	 cm_length: 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -226 	 {targetPos: 423}
+	 current: -226 	 error: -39.000000 	 errorprevious(ActualVel) -1030
+	 ActualPos: 467 	 {init_const 5} 	 [Fake_real_position: 462]
+	 mode_num 111 	 init_flag 1 
+	 error -39.000000 	 PControl -975.000000 	 IControl 2.248800 	 DControl -1030.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -224 	 {targetPos: 183}
+	 current: -224 	 error: -39.000000 	 errorprevious(ActualVel) -963
+	 ActualPos: 227 	 {init_const 5} 	 [Fake_real_position: 222]
+	 mode_num 111 	 init_flag 1 
+	 error -39.000000 	 PControl -975.000000 	 IControl 0.363040 	 DControl -963.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: -7.000000 	 errorprevious(ActualVel) -108
+	 ActualPos: 12 	 {init_const 5} 	 [Fake_real_position: 7]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl -1.224960 	 DControl -108.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -7.000000 	 errorprevious(ActualVel) -3
+	 ActualPos: 12 	 {init_const 5} 	 [Fake_real_position: 7]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl -1.224960 	 DControl -3.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: -7.000000 	 errorprevious(ActualVel) -1
+	 ActualPos: 12 	 {init_const 5} 	 [Fake_real_position: 7]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl -1.224960 	 DControl -1.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: -7.000000 	 errorprevious(ActualVel) -1
+	 ActualPos: 12 	 {init_const 5} 	 [Fake_real_position: 7]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl -1.224960 	 DControl -1.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -7.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 12 	 {init_const 5} 	 [Fake_real_position: 7]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl -1.224960 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -7.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 12 	 {init_const 5} 	 [Fake_real_position: 7]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl -1.224960 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+cm_mode: 111 	 cm_length: 100 
+cm_mode: 111 	 cm_length: 100 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 108 	 {targetPos: 399}
+	 current: 108 	 error: 66.000000 	 errorprevious(ActualVel) 1430
+	 ActualPos: 338 	 {init_const 5} 	 [Fake_real_position: 333]
+	 mode_num 111 	 init_flag 1 
+	 error 66.000000 	 PControl 1650.000000 	 IControl 1.272800 	 DControl 1430.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 310 	 {targetPos: 844}
+	 current: 310 	 error: 65.000000 	 errorprevious(ActualVel) 1571
+	 ActualPos: 784 	 {init_const 5} 	 [Fake_real_position: 779]
+	 mode_num 111 	 init_flag 1 
+	 error 65.000000 	 PControl 1625.000000 	 IControl 4.383360 	 DControl 1571.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -2 	 {targetPos: 1199}
+	 current: -2 	 error: 5.000000 	 errorprevious(ActualVel) 370
+	 ActualPos: 1199 	 {init_const 5} 	 [Fake_real_position: 1194]
+	 mode_num 111 	 init_flag 1 
+	 error 5.000000 	 PControl 125.000000 	 IControl 7.070080 	 DControl 370.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 1199}
+	 current: 2 	 error: -7.000000 	 errorprevious(ActualVel) -5
+	 ActualPos: 1211 	 {init_const 5} 	 [Fake_real_position: 1206]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl 7.070080 	 DControl -5.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 1199}
+	 current: 2 	 error: -7.000000 	 errorprevious(ActualVel) -2
+	 ActualPos: 1211 	 {init_const 5} 	 [Fake_real_position: 1206]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl 7.070080 	 DControl -2.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 4 	 {targetPos: 1199}
+	 current: 4 	 error: -7.000000 	 errorprevious(ActualVel) -1
+	 ActualPos: 1211 	 {init_const 5} 	 [Fake_real_position: 1206]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl 7.070080 	 DControl -1.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+
+ f_pos: 1200 	 prev_f_pos 1200 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 1199}
+	 current: -3 	 error: -7.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 1211 	 {init_const 5} 	 [Fake_real_position: 1206]
+	 mode_num 111 	 init_flag 1 
+	 error -7.000000 	 PControl -175.000000 	 IControl 7.070080 	 DControl 0.000000
+	 testnum 555 prev_fpos0 1200 fpos0 1200 
+cm_mode: 111 	 cm_length: 0 
+cm_mode: 111 	 cm_length: 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -31 	 {targetPos: 939}
+	 current: -31 	 error: -69.000000 	 errorprevious(ActualVel) -1442
+	 ActualPos: 1013 	 {init_const 5} 	 [Fake_real_position: 1008]
+	 mode_num 111 	 init_flag 1 
+	 error -69.000000 	 PControl -1725.000000 	 IControl 5.431200 	 DControl -1442.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -237 	 {targetPos: 489}
+	 current: -237 	 error: -69.000000 	 errorprevious(ActualVel) -1732
+	 ActualPos: 563 	 {init_const 5} 	 [Fake_real_position: 558]
+	 mode_num 111 	 init_flag 1 
+	 error -69.000000 	 PControl -1725.000000 	 IControl 2.125600 	 DControl -1732.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -153 	 {targetPos: 39}
+	 current: -153 	 error: -69.000000 	 errorprevious(ActualVel) -1516
+	 ActualPos: 113 	 {init_const 5} 	 [Fake_real_position: 108]
+	 mode_num 111 	 init_flag 1 
+	 error -69.000000 	 PControl -1725.000000 	 IControl -1.175840 	 DControl -1516.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: -5.000000 	 errorprevious(ActualVel) -5
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl -5.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: -5.000000 	 errorprevious(ActualVel) -2
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl -2.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: -5.000000 	 errorprevious(ActualVel) -1
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl -1.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 2 	 {targetPos: 0}
+	 current: 2 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 0 	 {targetPos: 0}
+	 current: 0 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 1 	 {targetPos: 0}
+	 current: 1 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -4 	 {targetPos: 0}
+	 current: -4 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: 3 	 {targetPos: 0}
+	 current: 3 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -3 	 {targetPos: 0}
+	 current: -3 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 
+
+ f_pos: 0 	 prev_f_pos 0 	 cm_flag_1: 555 
+
+	 [Slave 0] 	 PID value: -1 	 {targetPos: 0}
+	 current: -1 	 error: -5.000000 	 errorprevious(ActualVel) 0
+	 ActualPos: 10 	 {init_const 5} 	 [Fake_real_position: 5]
+	 mode_num 111 	 init_flag 1 
+	 error -5.000000 	 PControl -125.000000 	 IControl -1.725440 	 DControl 0.000000
+	 testnum 555 prev_fpos0 0 fpos0 0 

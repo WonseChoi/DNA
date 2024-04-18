@@ -365,6 +365,18 @@ int main(int argc, char **argv)
             // gripper_command_return_msg.suction_operation_check = 1;
             // gripper_command_return_msg.grasping_check = 1;
         }
+        if (suction_check_cmd == 3)
+        {
+            suction_cmd_msg.mode = 333; // mode num
+            suction_cmd_msg.check = 1; // check
+
+            suction_command_pub.publish(suction_cmd_msg);                       // suction stroke command
+            
+            suction_check_cmd = 0;
+            suction_operation_check_cmd = 0;
+            rotation_check_cmd = 0;
+            grasping_check_cmd = 0;
+        }
 
         gripper_command_return_msg.rotation_check == rotation_check_cmd;
 
@@ -374,6 +386,7 @@ int main(int argc, char **argv)
             gripper_command_return_msg.rotation_check = 1;
         }
         ros::spinOnce();
+        loop_rate.sleep();
     }
 
     return 0;

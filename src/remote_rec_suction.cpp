@@ -140,6 +140,52 @@ int main(int argc, char **argv)
                 //cmd_publish(rm_command);
             }
         }
+        else if(mode_selection == 222)
+        {
+            printf("current control selected\n");
+            printf("****do not enter exceed range -300 - 300****\n");
+            rm_command[0] = mode_selection;
+
+            std::cout << "Input current (-300 ~ 300)" << std::endl;
+            std::cin >> input_target_Position;
+
+            if(!std::cin)
+            {
+                std::cout << "Wrong Input, try again." << std::endl;
+                std::cin.clear();
+                std::cin.ignore(INT_MAX, '\n');
+                continue;
+            }
+            else if(input_target_Position == -1)
+            {
+                // motor_num_current_msg.data = (int32_t)NUM_ELMO_DRIVER;
+                // motor_num_current_pub.publish(motor_num_current_msg);
+                // target_Position_msg.data = (int16_t)0;
+                // target_Position_pub.publish(target_Position_msg);
+                printf("Quit Program...\n");
+                break;
+            }
+            else if(input_target_Position >= -300 && input_target_Position <= 300)
+            { 
+                rm_command[1] = input_target_Position;
+                printf("input_target_Position: %d\n\n",input_target_Position);
+
+                // rec_gripper_rgmc::suction_cmd suction_cmd_msg;
+                suction_cmd_msg.mode = rm_command[0]; // mode num
+                suction_cmd_msg.length = rm_command[1]; // length
+                suction_cmd_msg.angle = 0; // angle
+                suction_cmd_msg.check = 1;//rm_command[3]; // check
+                
+                suction_command_pub.publish(suction_cmd_msg);
+                //cmd_publish(rm_command);
+            }
+
+            suction_cmd_msg.mode = rm_command[0]; // mode num
+            suction_cmd_msg.length = rm_command[1]; // length
+            suction_cmd_msg.angle = 0; // angle
+            suction_cmd_msg.check = 1;//rm_command[3]; // check
+
+        }
         
         else
         {
@@ -148,6 +194,7 @@ int main(int argc, char **argv)
         }
 
         ros::spinOnce();
+        loop_rate.sleep();
     }
 
     return 0;

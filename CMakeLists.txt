@@ -69,6 +69,7 @@ add_message_files(
   suction_cmd.msg
   finger_rotation_cmd.msg
   finger_grasping_cmd.msg
+  ftsensorMsg.msg
 )
 
 generate_messages(
@@ -131,6 +132,13 @@ catkin_package(
   DEPENDS system_lib Eigen3
 )
 
+
+
+set(Yoon_force_control_dir ${CMAKE_SOURCE_DIR}/rec_gripper_rgmc/include/Yoon_force_control)
+set(Yoon_LIB Yoon_force_control)
+
+add_subdirectory(${Yoon_force_control_dir})
+
 ###########
 ## Build ##
 ###########
@@ -144,6 +152,7 @@ include_directories(
     /usr/xenomai/include/cobalt
     ${CMAKE_SOURCE_DIR/dynamixel_workbench_toolbox}
     ${dynamixel_workbench_toolbox}
+    ${Yoon_force_control_dir}
 )
 
 link_directories(
@@ -172,7 +181,7 @@ add_library(rec_gripper_rgmc
 
 add_executable(rec_suction_main src/rec_suc_main.cpp include/Elmo_EtherCAT.cpp include/yontrj.cpp)
 add_dependencies(rec_suction_main ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-target_link_libraries(rec_suction_main ${catkin_LIBRARIES}  ${catkin_LIBRARIES}  ${Eigen3_LIBRARIES})
+target_link_libraries(rec_suction_main ${catkin_LIBRARIES} ${Eigen3_LIBRARIES} ${Yoon_LIB})
 
 ## For operating only suction
 add_executable(remote_rec_suction src/remote_rec_suction.cpp)
