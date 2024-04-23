@@ -43,13 +43,13 @@ double Yoon_force_control::adm_1D_control(double xd, double Fd, double Fext)
     // printf("*1*1*1*\n");
     // printf("adm_1D_Ferror[0]: %f \t xc: %f \n", adm_1D_Ferror[0], xc);
     // printf("adm_1D_A: %f \t adm_1D_B: %f \t adm_1D_C: %f\n", adm_1D_A, adm_1D_B, adm_1D_C);
-    if (xc > 2000)
+    if (xc > 2500)
     {
-        xc = 2000;
+        xc = 2500;
     }
-    if (xc < -2000)
+    if (xc < -2500)
     {
-        xc = -2000;
+        xc = -2500;
     }
 
     return this->xc;

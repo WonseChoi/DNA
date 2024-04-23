@@ -215,7 +215,7 @@ int main(int argc, char **argv)
 
             // rec_gripper_rgmc::suction_cmd suction_cmd_msg;
             suction_cmd_msg.mode = rm_command[0]; // mode num
-            suction_cmd_msg.length = 0; // length
+            suction_cmd_msg.length = 200; // length
             suction_cmd_msg.angle = 0; // angle
             suction_cmd_msg.check = 1;//rm_command[3]; // check
             

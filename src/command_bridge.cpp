@@ -403,6 +403,7 @@ int main(int argc, char **argv)
         {
             suction_cmd_msg.mode = 555; // mode num
             suction_cmd_msg.check = 1; // check
+            suction_cmd_msg.length = 200; // length
 
             suction_command_pub.publish(suction_cmd_msg);                       // suction stroke command
             

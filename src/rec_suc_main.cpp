@@ -567,14 +567,14 @@ void print_run(void *arg)
 
 			for (int i = 0; i < NUM_ELMO_DRIVER; i++)
 			{
-				rt_printf("\n\e[32;1m \t [Slave %d] \t PID value: %d \t {targetPos: %d} \e[0m", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
+				rt_printf("\n\e[32;1m \t [Slave %d] \t PID value: %d \t {init_flag: %d} \e[0m", i, ActualTor[i], init_flag); // AuxiliaryPositionActualValue[i]
 				rt_printf("\n\e[32;1m \t current: %d \t error: %f \t errorprevious(ActualVel) %d \t \e[0m", CurrentActualValue[i], error[i], ActualVel[i]);
-				rt_printf("\n\e[32;1m \t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d] \e[0m", ActualPos[i], initializing_constant[i], fake_real_position[i]);
-				rt_printf("\n\e[32;1m \t mode_num %d \t init_flag %d \e[0m", cm_mode, init_flag);
-				rt_printf("\n\e[33;1m \t error %f \t PControl %f \t IControl %f \t DControl %f \e[0m", error[i], PControl[i], IControl[i], DControl[i]);
-				rt_printf("\n\e[33;1m \t pTargetTor: %f \t Force_1D_control.xc: %f\e[0m", *pTargetTor, Force_1D_control.xc);
-				rt_printf("\n\e[32;1m \t testnum %d prev_fpos0 %d fpos0 %d " ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
-				rt_printf("\n\e[32;1m \t return_flag %d \t request_flag %d \t ft_init_flag: %d ",return_flag, request_flag, ft_init_flag);
+				rt_printf("\n\e[34;1m \t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d] \e[0m", ActualPos[i], initializing_constant[i], fake_real_position[i]);
+				rt_printf("\n\e[31;1m \t mode_num: %d \t <targetPos: %d>  \e[0m", cm_mode, target_Position[i]);
+				rt_printf("\n\e[32;1m \t error: %f \t PControl: %f \t IControl: %f \t DControl: %f \e[0m", error[i], PControl[i], IControl[i], DControl[i]);
+				rt_printf("\n\e[32;1m \t pTargetTor: %f \t Force_1D_control.xc: %f\e[0m", *pTargetTor, Force_1D_control.xc);
+				rt_printf("\n\e[32;1m \t return_flag: %d \t request_flag: %d \t ft_init_flag: %d \e[0m",return_flag, request_flag, ft_init_flag);
+				// rt_printf("\n\e[32;1m \t testnum: %d prev_fpos0: %d fpos0: %d \e[0m" ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
 				// rt_printf("\n\e[32;1m \t AnalogInput1[0]: %d \t DigitalInputs[0]: %d", AnalogInput1[0], DigitalInputs[0]);
 				// rt_printf("\n\e[32;1m \t AnalogInput1[1]: %d \t DigitalInputs[1]: %d", AnalogInput1[1], DigitalInputs[1]);
 				// rt_printf("\n\e[32;1m \t AnalogInput1[2]: %d \t DigitalInputs[2]: %d", AnalogInput1[2], DigitalInputs[2]);
@@ -923,7 +923,7 @@ void suction_operation(int op_mode)
 		// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
 	}
 
-	else if (op_mode == 555)
+	else if (op_mode == 555 && cm_check == 1)
 	{
 		
 		if (ft_init_flag == 0)
@@ -938,8 +938,13 @@ void suction_operation(int op_mode)
 
 			Force_1D_control.adm_1D_MDK(SW_forceM, SW_forceD, SW_forceK);
 			pr_cnt = (double)IcrePos[0];
+
+			suction_trj_length(cm_length-2);
+
 			// Force_1D_control.adm_1D_init(-pr_cnt, -2, 0.001); // SW_forceK doesn't exist
-			Force_1D_control.adm_1D_init(0, -2, 0.001); // SW_forceK exist
+			// Force_1D_control.adm_1D_init(0, -2, 0.001); // SW_forceK exist
+			// Force_1D_control.adm_1D_init(0, -2.0, 0.001); // SW_forceK exist
+			Force_1D_control.adm_1D_init(f_pos[0]-pr_cnt, -2.0, 0.001); // SW_forceK exist
 			ft_init_flag = 1;
 			// printf("pr_cnt, %f", pr_cnt);
 			// fprintf(isData_pr_cnt, "\n\t pr_cnt: %f",pr_cnt);
@@ -948,7 +953,8 @@ void suction_operation(int op_mode)
 		else
 		{
 			// ft_output_cnt = Force_1D_control.adm_1D_control((double)0,(double)0, Fz-Fz_init);// SW_forceK doesn't exist
-			ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz); // SW_forceK exist
+			// ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz); // SW_forceK exist
+			ft_output_cnt = Force_1D_control.adm_1D_control(f_pos[0],(double)0, Fz); // SW_forceK exist
 			// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
 			// printf("ft_output_cnt: %f \t Fz:%f \t pFz: %f \t Fz_init: %f\n", ft_output_cnt, Fz, *pFz, Fz_init);
 			fprintf(isData_ft_output_cnt, "\n\t isData_ft_output_cnt: %f", ft_output_cnt);

@@ -444,7 +444,7 @@ void EthercatMaster::readBuffer(const int EntryID, void* data)
 
 		case TORQUE_ACTUAL_VALUE:
 		{
-			int16_t * _torqueActualValue = static_cast<int16_t * const>(data);
+			int32_t * _torqueActualValue = static_cast<int32_t * const>(data);
             for (int i=0; i<NUM_ELMO_DRIVER; i++)
             {
                 _torqueActualValue[i] = _elmo_gold[i].OutParam->TorqueActualValue;
@@ -515,7 +515,7 @@ void EthercatMaster::readBuffer(const int EntryID, void* data)
 
 		case CURRENT_ACTUAL_VALUE:
 		{
-			int16_t * _currentActualValue = static_cast<int16_t * const>(data);
+			int32_t * _currentActualValue = static_cast<int32_t * const>(data);
             for (int i=0; i<NUM_ELMO_DRIVER; i++)
             {
                 _currentActualValue[i] = _elmo_gold[i].OutParam->CurrentActualValue;
