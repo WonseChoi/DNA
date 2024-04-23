@@ -135,9 +135,12 @@ catkin_package(
 
 
 set(Yoon_force_control_dir ${CMAKE_SOURCE_DIR}/rec_gripper_rgmc/include/Yoon_force_control)
-set(Yoon_LIB Yoon_force_control)
+set(Yoon_filters_dir ${CMAKE_SOURCE_DIR}/rec_gripper_rgmc/include/Yoon_filters)
+set(Yoon_LIB Yoon_force_control Yoon_filters)
 
 add_subdirectory(${Yoon_force_control_dir})
+add_subdirectory(${Yoon_filters_dir})
+
 
 ###########
 ## Build ##
@@ -153,6 +156,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR/dynamixel_workbench_toolbox}
     ${dynamixel_workbench_toolbox}
     ${Yoon_force_control_dir}
+    ${Yoon_filters_dir}
 )
 
 link_directories(

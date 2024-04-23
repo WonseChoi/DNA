@@ -143,6 +143,14 @@ void remote_rotation_command(float grasping_mode)
 void remote_suction_command()
 {
     rm_suction_command[0] = 111;          // mode
+    if (suction_stroke_cmd < 0)
+    {
+        suction_stroke_cmd = 1;
+    }
+    if(suction_stroke_cmd > 215)
+    {
+        suction_stroke_cmd = 215;
+    }
     rm_suction_command[1] = suction_stroke_cmd;          // length       *
     rm_suction_command[2] = 0;          // angle
     rm_suction_command[3] = 0;          // check
@@ -225,9 +233,9 @@ int main(int argc, char **argv)
             remote_rotation_command(finger_rotation_cmd);
             // remote_suction_command();
 
-            printf("\n\e[32;1m \t [rm_grasping_command] \t [0]: %d \t [1]: %d \t [2]: %d \t [3]: %d  \e[0m", rm_grasping_command[0], rm_grasping_command[1], rm_grasping_command[2], rm_grasping_command[3]);  
-            printf("\n\e[32;1m \t [rm_rotation_command] \t [0]: %d \t [1]: %d \t [2]: %d \t [3]: %d  \e[0m", rm_rotation_command[0], rm_rotation_command[1], rm_rotation_command[2], rm_rotation_command[3]);  
-            printf("\n\e[32;1m \t [rm_suction_command] \t [0]: %d \t [1]: %d \t [2]: %d \t [3]: %d  \e[0m", rm_suction_command[0], rm_suction_command[1], rm_suction_command[2], rm_suction_command[3]);  
+            // printf("\n\e[32;1m \t [rm_grasping_command] \t [0]: %d \t [1]: %d \t [2]: %d \t [3]: %d  \e[0m", rm_grasping_command[0], rm_grasping_command[1], rm_grasping_command[2], rm_grasping_command[3]);  
+            // printf("\n\e[32;1m \t [rm_rotation_command] \t [0]: %d \t [1]: %d \t [2]: %d \t [3]: %d  \e[0m", rm_rotation_command[0], rm_rotation_command[1], rm_rotation_command[2], rm_rotation_command[3]);  
+            // printf("\n\e[32;1m \t [rm_suction_command] \t [0]: %d \t [1]: %d \t [2]: %d \t [3]: %d  \e[0m", rm_suction_command[0], rm_suction_command[1], rm_suction_command[2], rm_suction_command[3]);  
             printf("\n");	
 
 
@@ -368,6 +376,32 @@ int main(int argc, char **argv)
         if (suction_check_cmd == 3)
         {
             suction_cmd_msg.mode = 333; // mode num
+            suction_cmd_msg.check = 1; // check
+
+            suction_command_pub.publish(suction_cmd_msg);                       // suction stroke command
+            
+            suction_check_cmd = 0;
+            suction_operation_check_cmd = 0;
+            rotation_check_cmd = 0;
+            grasping_check_cmd = 0;
+        }
+
+        if (suction_check_cmd == 4)
+        {
+            suction_cmd_msg.mode = 444; // mode num
+            suction_cmd_msg.check = 1; // check
+
+            suction_command_pub.publish(suction_cmd_msg);                       // suction stroke command
+            
+            suction_check_cmd = 0;
+            suction_operation_check_cmd = 0;
+            rotation_check_cmd = 0;
+            grasping_check_cmd = 0;
+        }
+
+        if (suction_check_cmd == 5)
+        {
+            suction_cmd_msg.mode = 555; // mode num
             suction_cmd_msg.check = 1; // check
 
             suction_command_pub.publish(suction_cmd_msg);                       // suction stroke command

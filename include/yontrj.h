@@ -23,7 +23,8 @@ namespace yoon_indy7_traj
             double const_alpha; // private(original)
             double target_jvel = 0.20; // rad/s
             double target_jacc = 0.25; // rad/s^2
-            void movj_init(const double init_val, const double final_val);
+            void movj_init(const double init_val, const double final_val, const double target_jacc, const double const_alpha);
+            // void movj_init(const double init_val, const double final_val);
             
             double indy7_movj(const int counter, double& out_th);
     };

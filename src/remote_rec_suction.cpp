@@ -55,6 +55,8 @@ int main(int argc, char **argv)
 		printf(" 9  - All stop\n");
 		printf("111 - Manual control\n");
 		printf("222 - ### \n");
+		printf("333 - [MD] force control \n");
+		printf("555 - [MDK] force control \n");
 		// printf("333 - Automatic control \n");
 		// printf("555 - Demo for Tu_Berin \n");
 		// printf("888 - for bin picking \n");
@@ -77,8 +79,15 @@ int main(int argc, char **argv)
         else if(mode_selection == 7)
         {
             printf("Initalizing mode\n");
-            initializing_msg.data = mode_selection;
-            initializing_pub.publish(initializing_msg);
+            // initializing_msg.data = mode_selection;
+            // initializing_pub.publish(initializing_msg);
+
+            suction_cmd_msg.mode = mode_selection; // mode num
+            suction_cmd_msg.length = rm_command[1]; // length
+            suction_cmd_msg.angle = rm_command[2]; // angle
+            suction_cmd_msg.check = 1; // check
+
+            suction_command_pub.publish(suction_cmd_msg);
             continue;
         }
         else if(mode_selection == 9)
@@ -185,6 +194,32 @@ int main(int argc, char **argv)
             suction_cmd_msg.angle = 0; // angle
             suction_cmd_msg.check = 1;//rm_command[3]; // check
 
+        }
+        else if(mode_selection == 333)
+        {
+            printf("[MD] force control selected\n");
+            rm_command[0] = mode_selection;
+
+            // rec_gripper_rgmc::suction_cmd suction_cmd_msg;
+            suction_cmd_msg.mode = rm_command[0]; // mode num
+            suction_cmd_msg.length = 0; // length
+            suction_cmd_msg.angle = 0; // angle
+            suction_cmd_msg.check = 1;//rm_command[3]; // check
+            
+            suction_command_pub.publish(suction_cmd_msg);
+        }
+        else if(mode_selection == 555)
+        {
+            printf("[MDK] force control selected\n");
+            rm_command[0] = mode_selection;
+
+            // rec_gripper_rgmc::suction_cmd suction_cmd_msg;
+            suction_cmd_msg.mode = rm_command[0]; // mode num
+            suction_cmd_msg.length = 0; // length
+            suction_cmd_msg.angle = 0; // angle
+            suction_cmd_msg.check = 1;//rm_command[3]; // check
+            
+            suction_command_pub.publish(suction_cmd_msg);
         }
         
         else

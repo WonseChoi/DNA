@@ -2,15 +2,17 @@
 
 namespace yoon_indy7_traj
 {
-    void Y_indy7_movj::movj_init(const double init_val, const double final_val)
+    void Y_indy7_movj::movj_init(const double init_val, const double final_val, const double target_jacc, const double const_alpha)
+    // void Y_indy7_movj::movj_init(const double init_val, const double final_val)
     {
 
 
         this->status = 1;
-        this->const_alpha = 0.6;
+        this->const_alpha = const_alpha;
 
         this->init_an = init_val;
         this->final_an = final_val;
+        this->target_jacc = target_jacc;
         
         this->t_f = sqrt(4*fabs(this->final_an-this->init_an)/this->target_jacc)+const_alpha;
         this->t_b_check = fabs(4*(this->final_an-this->init_an)/pow(this->t_f,2));

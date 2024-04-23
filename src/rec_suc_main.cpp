@@ -78,6 +78,7 @@
 #include <ros/ros.h>
 #include "std_msgs/Int16.h"
 #include "std_msgs/Int32.h"
+#include "std_msgs/UInt8.h"
 #include "rec_gripper_rgmc/suction_cmd.h"
 #include "std_msgs/Float64.h"
 
@@ -91,6 +92,7 @@
 // Force control
 #include "rec_gripper_rgmc/ftsensorMsg.h"
 #include "Yoon_force_control.h"
+#include "Yoon_filters.h"
 float Fx;
 float Fy;
 float Fz;
@@ -136,26 +138,26 @@ int32_t 	ZeroPos[NUM_ELMO_DRIVER ] = {0,};
 uint16_t	StatusWord[NUM_ELMO_DRIVER ] = {0,};
 int32_t 	ActualPos[NUM_ELMO_DRIVER ] = {0,};
 int32_t 	ActualVel[NUM_ELMO_DRIVER ] = {0,};
-int16_t 	ActualTor[NUM_ELMO_DRIVER ] = {0,};
+int32_t 	ActualTor[NUM_ELMO_DRIVER ] = {0,};
 uint32_t	DataIn[NUM_ELMO_DRIVER ] = {0,};
 uint32_t	DCLinkCircuitVoltage[NUM_ELMO_DRIVER ] = {0,};
 int32_t		DigitalInputs[NUM_ELMO_DRIVER ] = {0,};
 int16_t		AnalogInput1[NUM_ELMO_DRIVER ] = {0,};
 int32_t		AuxiliaryPositionActualValue[NUM_ELMO_DRIVER ] = {0,};
-int16_t		CurrentActualValue[NUM_ELMO_DRIVER ] = {0,};
+int32_t		CurrentActualValue[NUM_ELMO_DRIVER ] = {0,};
 			// fake_real_position[0] = ActualPos[0] - initializing_constant[0]; 
 
 int32_t 	TargetPos[NUM_ELMO_DRIVER ] = {0,};
 int32_t 	TargetVel[NUM_ELMO_DRIVER ] = {0,};
-int16_t 	TargetTor[NUM_ELMO_DRIVER ] = {0,};
-int16_t 	TargetTor4I[NUM_ELMO_DRIVER ] = {0,};  // TARGET TORQUE FOR INITIALIZING
+int32_t 	TargetTor[NUM_ELMO_DRIVER ] = {0,};
+int32_t 	TargetTor4I[NUM_ELMO_DRIVER ] = {0,};  // TARGET TORQUE FOR INITIALIZING
 uint32_t 	DataOut[NUM_ELMO_DRIVER ] = {0,};
 uint8_t 	ModeOfOperation[NUM_ELMO_DRIVER ] = {0,};
 uint16_t	MaxTorque[NUM_ELMO_DRIVER ] = {0,};
 uint16_t	ControlWord[NUM_ELMO_DRIVER ] = {0,};
 int32_t		DigitalOutputs[NUM_ELMO_DRIVER ] = {0,};
 
-int16_t *pTargetTor=NULL;
+int32_t *pTargetTor=NULL;
 
 // uint8_t     OutputByte0000[NUM_HMS_ANYBUS] = {1,}; //CAN DATA 1
 // uint8_t     OutputByte0001[NUM_HMS_ANYBUS] = {3,}; //CAN DATA 2
@@ -268,6 +270,7 @@ int target_torque4I[NUM_ELMO_DRIVER] = {0,};
 //variable set for trajectory
 yoon_indy7_traj::Y_indy7_movj J_traj_m1;
 Yoon_force_control Force_1D_control;
+Yoon_filters Filtering_enc;
 double ft_output_cnt;
 int ft_init_flag = 0;
 int ft_weight_flag =0;
@@ -276,13 +279,15 @@ double Fz_init = 0.0;
 double SW_forceM;
 double SW_forceD;
 double SW_forceK;
-
+int return_flag = 0;
+int request_flag = 0;
 
 
 int f_pos[] = {0,};
 int prev_f_pos[] = {0,};
 int c_pos[] = {0,};
 int init_flag = 0;
+int vel_init_flag = 0;
 int start_init_flag=0;
 
 
@@ -313,12 +318,16 @@ void constraint_control();
 void all_stop();
 
 void position_trj_pid(int axis, int t_pos);
+void position_trj_pid_admit(int axis, int t_pos);
 void suction_trj_length(int length); //output: f_pos [0];
 void suction_operation(int op_mode); //output: torque
 void initialization();
+void initialization_vel();
+float enc_filtering(int present_enc);
 FILE *isData1, *isData2, *isData3, *isData4;
-FILE *isData_Fz, *isData_xc, *isData_error, *isData_Torque, *isData_pr_cnt;
-
+FILE *isData_Fz, *isData_xc, *isData_error, *isData_Torque, *isData_pr_cnt , *isData_vel;
+FILE *isData_PControl, *isData_IControl, *isData_DControl;
+FILE *isData_ft_output_cnt;
 
 // ros::NodeHandle nh;
 
@@ -344,16 +353,19 @@ class RosNodeClass
 			// suction_command_done_pub = nh.advertise<std_msgs::Int16>("suction_cmd_done", 100, this);
 			// suction_command_return_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_cmd_return", 100);
 			suction_command_return_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_return_cmd", 100);
+			suction_length_return_pub = nh.advertise<std_msgs::Int16>("current_suction_length", 100);
+			request_suction_length_sub = nh.subscribe("request_suction_length", 10, &RosNodeClass::request_suction_length_callback, this);
 
 		}
 		
-		rec_gripper_rgmc::suction_cmd suction_return_cmd_msg;		
+		rec_gripper_rgmc::suction_cmd suction_return_cmd_msg;
+    	std_msgs::Int16 suction_length_return_msg;
 
 		void initializingCallback(const std_msgs::Int16& msg){
 			std::cout << "initializing mode selected\n";  
 			fprintf(isData1, "\n initializing mode selected\n");  
 			initializing_motor = msg.data;
-			cm_mode =  msg.data;	// msg->data ::ConstPtr
+			// cm_mode =  msg.data;	// msg->data ::ConstPtr
 		}
 
 		void suction_cmd_Callback(const rec_gripper_rgmc::suction_cmd::ConstPtr &msg)
@@ -363,6 +375,7 @@ class RosNodeClass
 			cm_angle = msg->angle;
 			cm_check = msg->check;
 			fprintf(isData1, "cm_mode: %d \t cm_length: %d \n", cm_mode, cm_length);
+			return_flag = 0;
 		}
 
 		void ftsensor_Callback(const rec_gripper_rgmc::ftsensorMsg::ConstPtr &msg)
@@ -377,8 +390,15 @@ class RosNodeClass
 			
 			// rt_printf("Fx: %f \t Fy: %f \t Fz: %f \n", Fx, Fy, Fz);
 		}
+		void request_suction_length_callback(const std_msgs::UInt8 &msg)
+		{
+			std::cout << "request_suction_length_callback\n";  
+
+			request_flag = msg.data;
+		}
 
 		ros::Publisher suction_command_return_pub;
+		ros::Publisher suction_length_return_pub;
 
 	private: 
 		ros::NodeHandle nh;
@@ -389,6 +409,7 @@ class RosNodeClass
 		ros::Subscriber sub_angle_of_rotation;
 		ros::Subscriber suction_command_sub;
 		ros::Subscriber ftsensor_sub;
+		ros::Subscriber request_suction_length_sub;
 		
 };
 
@@ -408,6 +429,7 @@ void my_task_proc(void *arg)
 	rt_task_set_periodic(NULL, TM_NOW, (int)ms(1)); // ns
 
 	RosNodeClass RosNodepub;
+	ros::Rate rate(1); // ROS Rate at 5Hz
 
 	// Xenomai Loop Start
 	start_time = rt_timer_read();
@@ -442,22 +464,62 @@ void my_task_proc(void *arg)
 		ethercatMaster.readBuffer(CURRENT_ACTUAL_VALUE, CurrentActualValue);
 		if (wkc >= expectedWKC)
 		{
+			// auto Filtered_enc = enc_filtering(ActualPos[0]);
+			// fake_real_position[0] = Filtered_enc - initializing_constant[0];
 			fake_real_position[0] = ActualPos[0] - initializing_constant[0];
 
+			// IcrePos[0] = Filtered_enc - initializing_constant[0];
 			IcrePos[0] = ActualPos[0] - initializing_constant[0];
 
 			suction_operation(cm_mode);
 
-			if (abs(IcrePos[0] - f_pos[0]) < 10)
+			fprintf(isData_error, "\n\t error: %f", error[0]);
+			fprintf(isData_pr_cnt, "\n\t pr_cnt: %d",IcrePos[0]);
+
+
+			if (abs(fake_real_position[0] - f_pos[0]) < 20 && return_flag == 0)
 			{
+				// RosNodepub.suction_return_cmd_msg.check = 1;
+				// RosNodepub.suction_return_cmd_msg.length = fake_real_position[0]/12;
+				// RosNodepub.suction_command_return_pub.publish(RosNodepub.suction_return_cmd_msg);
+				
 				// &suction_return_cmd_msg.check = (int16_t)1;
+				// RosNodepub.suction_length_return_msg.data = fake_real_position[0]/12;
+				// RosNodepub.suction_length_return_pub.publish(RosNodepub.suction_length_return_msg);
+
+				return_flag = 1;
+			}
+			if (request_flag == 1)
+			{
 				RosNodepub.suction_return_cmd_msg.check = 1;
+				RosNodepub.suction_return_cmd_msg.length = fake_real_position[0]/12;
+				printf("fake_real_position[0]/12 : %d\n", fake_real_position[0]);
 				RosNodepub.suction_command_return_pub.publish(RosNodepub.suction_return_cmd_msg);
-				RosNodepub.suction_return_cmd_msg.check = 2;
-				RosNodepub.suction_command_return_pub.publish(RosNodepub.suction_return_cmd_msg);
+
+				// RosNodepub.suction_length_return_msg.data = fake_real_position[0]/12;
+				// RosNodepub.suction_length_return_pub.publish(RosNodepub.suction_length_return_msg);
+				request_flag = 0;
 			}
 
-			RosNodepub.suction_return_cmd_msg.check = 0;
+			if (cm_mode != 111)
+			{
+				if (fake_real_position[0] < -5)
+				{
+					TargetTor[0] = 0;
+					printf("***************************");
+				}
+				if (fake_real_position[0] > 205*12)
+				{
+					TargetTor[0] = -400;
+					printf("###########################");
+
+					if (fake_real_position[0] < 100*12)
+					{
+						TargetTor[0] = 0;
+					}
+				}
+			}
+
 		}
 
 		needlf = TRUE;
@@ -469,6 +531,9 @@ void my_task_proc(void *arg)
 			initialization();
 			start_init_flag = 1;
 		}
+		// if (ros::ok()) {
+		// rate.sleep();
+    	// }
 		ros::spinOnce();
 	}
 }
@@ -483,8 +548,8 @@ void print_run(void *arg)
 
 	pTargetTor = &TargetTor[0];
 
-	// rt_task_set_periodic(NULL, TM_NOW, (int)ms(300));
-	rt_task_set_periodic(NULL, TM_NOW, (int)ms(100));
+	rt_task_set_periodic(NULL, TM_NOW, (int)ms(250));
+	// rt_task_set_periodic(NULL, TM_NOW, (int)ms(1000));
 
 	while (1)
 	{
@@ -507,21 +572,27 @@ void print_run(void *arg)
 				rt_printf("\n\e[32;1m \t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d] \e[0m", ActualPos[i], initializing_constant[i], fake_real_position[i]);
 				rt_printf("\n\e[32;1m \t mode_num %d \t init_flag %d \e[0m", cm_mode, init_flag);
 				rt_printf("\n\e[33;1m \t error %f \t PControl %f \t IControl %f \t DControl %f \e[0m", error[i], PControl[i], IControl[i], DControl[i]);
-				rt_printf("\n\e[33;1m \t pTargetTor: %f \t Force_1D_control.xc: %f\e[0m", *pTargetTor,Force_1D_control.xc);
-				// rt_printf("\n\e[32;1m \t testnum %d prev_fpos0 %d fpos0 %d " ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
+				rt_printf("\n\e[33;1m \t pTargetTor: %f \t Force_1D_control.xc: %f\e[0m", *pTargetTor, Force_1D_control.xc);
+				rt_printf("\n\e[32;1m \t testnum %d prev_fpos0 %d fpos0 %d " ,  cm_flag_1,prev_f_pos[0],f_pos[0]);
+				rt_printf("\n\e[32;1m \t return_flag %d \t request_flag %d \t ft_init_flag: %d ",return_flag, request_flag, ft_init_flag);
+				// rt_printf("\n\e[32;1m \t AnalogInput1[0]: %d \t DigitalInputs[0]: %d", AnalogInput1[0], DigitalInputs[0]);
+				// rt_printf("\n\e[32;1m \t AnalogInput1[1]: %d \t DigitalInputs[1]: %d", AnalogInput1[1], DigitalInputs[1]);
+				// rt_printf("\n\e[32;1m \t AnalogInput1[2]: %d \t DigitalInputs[2]: %d", AnalogInput1[2], DigitalInputs[2]);
 				rt_printf("\n");
 
 				// fprintf(isData1, "\n f_pos: %d \t prev_f_pos %d \t cm_flag_1: %d \n", f_pos[0], prev_f_pos[0], cm_flag_1);
+				// AnalogInput1[0]
 
-				// fprintf(isData1, "\n\t [Slave %d] \t PID value: %d \t {targetPos: %d}", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
-				// fprintf(isData1, "\n\t current: %d \t error: %f \t errorprevious(ActualVel) %d", CurrentActualValue[i], error[i], ActualVel[i]);
-				// fprintf(isData1, "\n\t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d]", ActualPos[i], initializing_constant[i], fake_real_position[i]);
-				// fprintf(isData1, "\n\t mode_num %d \t init_flag %d ", cm_mode, init_flag);
-				// fprintf(isData1, "\n\t error %f \t PControl %f \t IControl %f \t DControl %f", error[i], PControl[i], IControl[i], DControl[i]);
-				// fprintf(isData1, "\n\t testnum %d prev_fpos0 %d fpos0 %d ", cm_flag_1,prev_f_pos[0],f_pos[0]);
-				// fprintf(isData1, "\n\t pTargetTor %d Force_1D_control.xc %f", *pTargetTor, Force_1D_control.xc);
+				fprintf(isData1, "\n\t [Slave %d] \t PID value: %d \t {targetPos: %d}", i, ActualTor[i], target_Position[i]); // AuxiliaryPositionActualValue[i]
+				fprintf(isData1, "\n\t current: %d \t error: %f \t errorprevious(ActualVel) %d", CurrentActualValue[i], error[i], ActualVel[i]);
+				fprintf(isData1, "\n\t ActualPos: %d \t {init_const %d} \t [Fake_real_position: %d]", ActualPos[i], initializing_constant[i], fake_real_position[i]);
+				fprintf(isData1, "\n\t mode_num %d \t init_flag %d ", cm_mode, init_flag);
+				fprintf(isData1, "\n\t error %f \t PControl %f \t IControl %f \t DControl %f", error[i], PControl[i], IControl[i], DControl[i]);
+				fprintf(isData1, "\n\t testnum %d prev_fpos0 %d fpos0 %d ", cm_flag_1,prev_f_pos[0],f_pos[0]);
+				fprintf(isData1, "\n\t pTargetTor %d Force_1D_control.xc %f", *pTargetTor, Force_1D_control.xc);
+				fprintf(isData1, "\n\t AnalogInput1[0]: %d", AnalogInput1[0]);
+				fprintf(isData1, "\n");
 
-				// fprintf(isData1, "\n");
 			}
 
 			rt_printf("\n");
@@ -548,7 +619,8 @@ void signal_handler(int sig)
 
 void all_stop()
 {
-	TargetTor[0] = 0;
+	printf("all_stop selected");
+	TargetTor[0] = 1;
 	init_flag = 0;
 }
 
@@ -581,64 +653,133 @@ void suction_trj_length(int length)
 
 void initialization()
 {
-	f_pos[0] = 0;
-	prev_f_pos[0] = 0;
+	printf("initializing mode selected");
 
-	if (init_flag == 0)
+	// f_pos[0] = 0;
+	// prev_f_pos[0] = 0;
+	// if (init_flag == 0)
+	// {
+		// PControl4I[0] = 0;
+		// IControl4I[0] = 0;
+		// DControl4I[0] = 0;
+		// // 비례, 적분, 미분 제어항의 결과 값입니다.
+		// // it might be the code when the switch was existed
+		// /*if (AnalogInput1[0] < 150){
+		// 	target_velocity4I[0] = -1150;  //-1930
+		// }
+		// else if (AnalogInput1[0] > 150){
+		// 	target_velocity4I[0] = 0;  //-1930
+		// 	TargetTor[0] = 0;
+		// }*/
+		// target_velocity4I[0] = 0; // what is this?
+		// // if(AnalogInput1[0]< 150 && AnalogInput1[1]< 150){
+		// error4I[0] = target_velocity4I[0] - ActualVel[0];
+		// PControl4I[0] = Kp4I[0] * error4I[0]; // 비례항 입니다.
+		// IControl4I[0] += Ki4I[0] * error4I[0] * 0.001; // 적분항 입니다.
+		// DControl4I[0] = Kd4I[0] * (error4I[0] - errorPrevious4I[0]) / 0.001; // 미분항입니다.
+		// target_torque4I[0] = int(PControl4I[0] + IControl4I[0] + DControl4I[0]); // P, I, D 결과값을 더해줍니다.
+		// errorPrevious4I[0] = error4I[0];										 // 이전 에러값를 기억합니다.
+		// TargetTor[0] = target_torque4I[0];
+		// if(AnalogInput1[0]> 150){
+
+	TargetTor[0] = 10;
+	// target_Position[0] = 1;
+	// target_velocity4I[0] = 1;
+	initializing_constant[0] = ActualPos[0];
+	fake_real_position[0] = ActualPos[0] - initializing_constant[0];
+
+	// printf("initializing_constant: %d \t ActualPos: %d \t fake_real_position: %d", initializing_constant[0], ActualPos[0], fake_real_position[0]);
+	init_flag = 1;
+		// }
+		// if (TargetTor[0] > 400)
+		// {
+		// 	TargetTor[0] = 400;
+		// }
+		// else if (TargetTor[0] < -400)
+		// {
+		// 	TargetTor[0] = -400;
+		// }
+	// }
+	cm_check = 0;
+
+	// else
+	// {
+	// 	TargetTor[0] = 10;
+	// 	init_flag = 1;
+	// }
+}
+void initialization_vel()
+{
+	printf("velocity based initializing mode selected");
+	
+	// f_pos[0] = 0;
+	// prev_f_pos[0] = 0;
+	if (vel_init_flag == 0)
 	{
-		PControl4I[0] = 0;
+		PControl4I[0] = 1;
 		IControl4I[0] = 0;
 		DControl4I[0] = 0;
-
 		// 비례, 적분, 미분 제어항의 결과 값입니다.
 		// it might be the code when the switch was existed
-		/*if (AnalogInput1[0] < 150){
-			target_velocity4I[0] = -1150;  //-1930
+		/*if (Arget_velocity4I[0] = -150;  //-1930
 		}
 		else if (AnalogInput1[0] > 150){
-			target_velocity4I[0] = 0;  //-1930
+			targnalogInput1[0] < 150){
+			taet_velocity4I[0] = 0;  //-1930
 			TargetTor[0] = 0;
 		}*/
-		target_velocity4I[0] = 0; // what is this?
-
-		// if(AnalogInput1[0]< 150 && AnalogInput1[1]< 150){
+		target_velocity4I[0] = -20; // what is this?
+		// // if(AnalogInput1[0]< 150 && AnalogInput1[1]< 150){
 		error4I[0] = target_velocity4I[0] - ActualVel[0];
 		PControl4I[0] = Kp4I[0] * error4I[0]; // 비례항 입니다.
-		// IControl4I[0] += Ki4I[0] * error4I[0] * 0.001; // 적분항 입니다.
+		IControl4I[0] += Ki4I[0] * error4I[0] * 0.001; // 적분항 입니다.
 		DControl4I[0] = Kd4I[0] * (error4I[0] - errorPrevious4I[0]) / 0.001; // 미분항입니다.
-
 		target_torque4I[0] = int(PControl4I[0] + IControl4I[0] + DControl4I[0]); // P, I, D 결과값을 더해줍니다.
 		errorPrevious4I[0] = error4I[0];										 // 이전 에러값를 기억합니다.
-
 		TargetTor[0] = target_torque4I[0];
-
 		// if(AnalogInput1[0]> 150){
-		TargetTor[0] = 0;
-		target_Position[0] = 0;
-		target_velocity4I[0] = 0;
 
+		// TargetTor[0] = 10;
+		// target_Position[0] = 1;
+		// target_velocity4I[0] = 1;
 		initializing_constant[0] = ActualPos[0];
 		fake_real_position[0] = ActualPos[0] - initializing_constant[0];
 
-		// initializing_motor = 4;
-		init_flag = 1;
+		// printf("initializing_constant: %d \t ActualPos: %d \t fake_real_position: %d", initializing_constant[0], ActualPos[0], fake_real_position[0]);
+		// vel_init_flag = 1;
 		// }
+		// if (TargetTor[0] > 400)
+		// {
+		// 	TargetTor[0] = 400;
+		// }
+		// else if (TargetTor[0] < -400)
+		// {
+		// 	TargetTor[0] = -400;
+		// }
+	// }
+		// cm_check = 0;
 
-		if (TargetTor[0] > 400)
-		{
-			TargetTor[0] = 400;
-		}
-		else if (TargetTor[0] < -400)
-		{
-			TargetTor[0] = -400;
-		}
-	}
+		// fprintf(isData_error, "\n\t error: %f", error4I[0]);
+		// fprintf(isData_Torque, "\n\t TargetTor: %d",*pTargetTor);
+		// fprintf(isData_pr_cnt, "\n\t pr_cnt: %d",IcrePos[0]);
+		// fprintf(isData_vel, "\n\t ActualVel: %d",ActualVel[0]);
 
-	else
-	{
-		TargetTor[0] = 0;
+	// else
+	// {
+	// 	TargetTor[0] = 10;
+	// 	init_flag = 1;
 	}
 }
+
+
+float enc_filtering(int present_enc)
+{
+	double filter_output;
+
+	filter_output = Filtering_enc.LowPassFilter(present_enc);
+	return filter_output;
+}
+
 
 void suction_operation(int op_mode)
 {
@@ -647,16 +788,19 @@ void suction_operation(int op_mode)
 		all_stop();
 	}
 
-	else if (op_mode == 7)
+	else if (op_mode == 7 && cm_check == 1)
 	{
 		init_flag = 0;
 		initialization();
+		// initialization_vel();
 	}
 
 	else if (op_mode == 111 && cm_check == 1)
 	{
-		suction_trj_length(cm_length); // output: f_pos[0]
+		// RosNodeClass RosNodepub;
+
 		ft_init_flag = 0;
+		suction_trj_length(cm_length); // output: f_pos[0]
 
 		if (f_pos[0] == prev_f_pos[0])
 		{
@@ -680,22 +824,23 @@ void suction_operation(int op_mode)
 			
 			if (fabs(jtraj_final_an - jtraj_init_an) < 300)
 			{
-				J_traj_m1.const_alpha = 0;
-				J_traj_m1.target_jacc = 100000;
+				J_traj_m1.const_alpha = 0.05;
+				J_traj_m1.target_jacc = 40000;
 			}
 			else if (fabs(jtraj_final_an - jtraj_init_an) > 300 && fabs(jtraj_final_an - jtraj_init_an) < 700)
 			{
-				J_traj_m1.const_alpha = 0.1;
-				J_traj_m1.target_jacc = 60000;
+				J_traj_m1.const_alpha = 0.3;
+				J_traj_m1.target_jacc = 50000;
 			}
 			else
 			{
-				J_traj_m1.const_alpha = 0.8;
-				J_traj_m1.target_jacc = 40000;
+				J_traj_m1.const_alpha = 0.7;
+				J_traj_m1.target_jacc = 60000;
 			}
 
-			// J_traj_m1.target_jacc = 40000;							  // cnt/s^2 -> if target pos too low -> then need to decrease!!
-			J_traj_m1.movj_init(jtraj_init_an[0], jtraj_final_an[0]); // output: parameter init
+			// J_traj_m1.target_jacc = 200000;							  // cnt/s^2 -> if target pos too low -> then need to decrease!!
+			// J_traj_m1.movj_init(jtraj_init_an[0], jtraj_final_an[0]); // output: parameter init
+			J_traj_m1.movj_init(jtraj_init_an[0], jtraj_final_an[0],J_traj_m1.target_jacc, J_traj_m1.const_alpha); // output: parameter init
 																	  // ROS_INFO("%f, %f, %d",jtraj_init_an[i],jtraj_final_an[i],jtraj_counter[i]);
 		}
 		else
@@ -715,6 +860,7 @@ void suction_operation(int op_mode)
 		// 	suction_cmd_done_msg.check = (int16_t)1;
 		// 	suction_command_done_pub.publish(suction_cmd_done_msg);
 		// }
+
 	}
 	else if (op_mode == 222 && cm_check == 1)
 	{
@@ -734,51 +880,96 @@ void suction_operation(int op_mode)
 	else if (op_mode == 333)
 	{
 		
-		// while (ft_weight_flag != 100)
-		// {
-		// 	ft_weight_flag = ft_weight_flag + 1;
-		// 	Fz_init = Fz;
+		if (ft_init_flag == 0)
+		{
+			SW_forceM = 0.0002;
+			// SW_forceK = 0.0;
+			SW_forceD = 0.002;
 
-		// 	printf("Fz_init: %f, ft_weight_flag: %d\n", Fz_init, ft_weight_flag);
-		// }
-		// // if (ft_weight_flag != 50)
-		// // {
-		// // 	if (ft_weight_flag == 50)
-		// // 	{
+			// SW_forceK = 0.01;
+			// SW_forceD = 2*sqrt(SW_forceM*SW_forceK);
 
-		// // 	}
-		// }
-		// if (ft_weight_flag == 100)
-		// {
+			Force_1D_control.adm_1D_MDK(SW_forceM, SW_forceD, SW_forceK);
+			pr_cnt = (double)IcrePos[0];
+			Force_1D_control.adm_1D_init(-pr_cnt, (double)0, 0.001); // SW_forceK doesn't exist
+			// Force_1D_control.adm_1D_init(0, -2, 0.001); // SW_forceK exist
+			ft_init_flag = 1;
+			// printf("pr_cnt, %f", pr_cnt);
 
-			if (ft_init_flag == 0)
-			{
-				SW_forceM = 0.0005;
-				// SW_forceK = 0.004;
-				SW_forceK = 0.0;
-				// SW_forceD = 2*sqrt(SW_forceM*SW_forceK);
-				SW_forceD = 0.008;
+		}
+		else
+		{
+			ft_output_cnt = Force_1D_control.adm_1D_control((double)0,(double)0, Fz);// SW_forceK doesn't exist
+			// ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz); // SW_forceK exist
+			// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
+			// printf("ft_output_cnt: %f \t Fz:%f \t pFz: %f \t Fz_init: %f\n", ft_output_cnt, Fz, *pFz, Fz_init);
+			// fprintf(isData_ft_output_cnt, "\n\t isData_ft_output_cnt: %f", ft_output_cnt);
+			// fprintf(isData_pr_cnt, "\n\t pr_cnt: %f",pr_cnt);
 
+		}
 
-				Force_1D_control.adm_1D_MDK(SW_forceM, SW_forceD, SW_forceK);
-				pr_cnt =  (double)IcrePos[0];
-				Force_1D_control.adm_1D_init(-pr_cnt, 0.0, 0.001);
-				ft_init_flag = 1;
-			}
-			else
-			{
-				ft_output_cnt = Force_1D_control.adm_1D_control((double)0,(double)0, Fz-Fz_init);
-				// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
-				// printf("ft_output_cnt: %f \t Fz:%f \t pFz: %f \t Fz_init: %f\n", ft_output_cnt, Fz, *pFz, Fz_init);
-			}
-		// }
+		// double filtered_ft_output_cnt = enc_filtering(ft_output_cnt);
+		// position_trj_pid_admit(0, filtered_ft_output_cnt);
 
-		position_trj_pid(0, ft_output_cnt);
+		if (fake_real_position[0] > 0)
+		{
+			position_trj_pid_admit(0, ft_output_cnt);
+		}
+
 
 		// Force_1D_control.adm_1D_init(0-Hadm_pos_cmd(i),0-Hadm_FT_data(i),dt);
 		// ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz);
 		// ft_output_cnt = Force_1D_control.adm_1D_control(0,(double)0, Fz);
 		// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
+	}
+
+	else if (op_mode == 555)
+	{
+		
+		if (ft_init_flag == 0)
+		{
+			SW_forceM = 0.0005;
+			// SW_forceK = 0.0;
+			// SW_forceD = 0.008;
+
+			SW_forceK = 0.01;
+			SW_forceD = 2*sqrt(SW_forceM*SW_forceK);
+
+
+			Force_1D_control.adm_1D_MDK(SW_forceM, SW_forceD, SW_forceK);
+			pr_cnt = (double)IcrePos[0];
+			// Force_1D_control.adm_1D_init(-pr_cnt, -2, 0.001); // SW_forceK doesn't exist
+			Force_1D_control.adm_1D_init(0, -2, 0.001); // SW_forceK exist
+			ft_init_flag = 1;
+			// printf("pr_cnt, %f", pr_cnt);
+			// fprintf(isData_pr_cnt, "\n\t pr_cnt: %f",pr_cnt);
+
+		}
+		else
+		{
+			// ft_output_cnt = Force_1D_control.adm_1D_control((double)0,(double)0, Fz-Fz_init);// SW_forceK doesn't exist
+			ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz); // SW_forceK exist
+			// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
+			// printf("ft_output_cnt: %f \t Fz:%f \t pFz: %f \t Fz_init: %f\n", ft_output_cnt, Fz, *pFz, Fz_init);
+			fprintf(isData_ft_output_cnt, "\n\t isData_ft_output_cnt: %f", ft_output_cnt);
+
+		}
+
+		// double filtered_ft_output_cnt = enc_filtering(ft_output_cnt);
+		// position_trj_pid_admit(0, filtered_ft_output_cnt);
+
+		position_trj_pid_admit(0, ft_output_cnt);
+
+		// Force_1D_control.adm_1D_init(0-Hadm_pos_cmd(i),0-Hadm_FT_data(i),dt);
+		// ft_output_cnt = Force_1D_control.adm_1D_control(pr_cnt,(double)0, Fz);
+		// ft_output_cnt = Force_1D_control.adm_1D_control(0,(double)0, Fz);
+		// printf("ft_output_cnt: %f \t Fz:%f \t ft_init_flag: %d \t pr_cnt: %d \t pFz: %f\n", ft_output_cnt, Fz, ft_init_flag, pr_cnt, pFz);
+	}
+
+	else if (op_mode == 444)
+	{
+		TargetTor[0] = 1;
+	
 	}
 }
 
@@ -816,7 +1007,9 @@ void position_trj_pid(int axis, int t_pos)
 	fprintf(isData_xc, "\n\t xc: %f", Force_1D_control.xc);
 	fprintf(isData_error, "\n\t error: %f", error[0]);
 	fprintf(isData_Torque, "\n\t TargetTor: %d",*pTargetTor);
-	fprintf(isData_pr_cnt, "\n\t pr_cnt: %d",IcrePos[0]);
+	fprintf(isData_PControl, "\n\t PControl: %f",PControl[0]);
+	fprintf(isData_IControl, "\n\t IControl: %f",IControl[0]);
+	fprintf(isData_DControl, "\n\t DControl: %f",DControl[0]);
 
 	// dead zone?
 	if (fabs(error[0]) < 20)
@@ -829,6 +1022,57 @@ void position_trj_pid(int axis, int t_pos)
 		TargetTor[0] = 0;
 	}
 }
+
+void position_trj_pid_admit(int axis, int t_pos)
+{
+	float Kp_trj[] = {45, }; // belt 19	 	50
+	// float Ki_trj[] = {0.16,}; // belt 10		107
+	float Ki_trj[] = {0.0,}; // belt 10		107
+	float Kd_trj[] = {1.8,}; // belt 0.65	1.8
+	float PControl_trj[] = {0,};
+	float IControl_trj[] = {0,};
+	float DContro_trj[] = {0,}; // 비례, 적분, 미분 제어항의 결과 값입니다.
+
+	error[axis] = t_pos - fake_real_position[axis];
+	PControl[axis] = Kp_trj[axis] * error[axis];		  // 비례항 입니다.
+	IControl[axis] += Ki_trj[axis] * error[axis] * 0.001; // 적분항 입니다.
+	DControl[axis] = Kd_trj[axis] * ActualVel[axis];	  // 미분항입니다.
+
+	target_torque[axis] = (PControl[axis] + IControl[axis] - DControl[axis]); // P, I, D 결과값을 더해줍니다.
+	// errorPrevious[axis] = error[axis];															//이전 에러값를 기억합니다.
+
+	if (target_torque[axis] > 1300)
+	{
+		target_torque[axis] = 1300;
+	}
+	else if (target_torque[axis] < -1300)
+	{
+		target_torque[axis] = -1300;
+	}
+	TargetTor[axis] = target_torque[axis];
+
+	// printf("TargetTor: %d", TargetTor[0]);
+
+	fprintf(isData_Fz, "\n\t Fz: %f", Fz);
+	fprintf(isData_xc, "\n\t xc: %f", Force_1D_control.xc);
+	fprintf(isData_Torque, "\n\t TargetTor: %d",*pTargetTor);
+	fprintf(isData_PControl, "\n\t PControl: %f",PControl[0]);
+	fprintf(isData_IControl, "\n\t IControl: %f",IControl[0]);
+	fprintf(isData_DControl, "\n\t DControl: %f",DControl[0]);
+
+
+	// dead zone?
+	if (fabs(error[0]) < 20)
+	{
+		// IControl[axis] -= Ki_trj[axis] * error[axis] * 0.001;
+		// if (fabs(error[0]) < 10)
+		// {
+		// 	TargetTor[0] = 0;
+		// }
+		TargetTor[0] = 0;
+	}
+}
+
 
 void ecatcheck(void *ptr)
 {
@@ -916,6 +1160,7 @@ int main(int argc, char **argv)
 	RosNodeClass RosNode;
 
     ros::NodeHandle nh;
+	Filtering_enc.LPF_par.CutOffFrequency = 200;
 
 	// Force_1D_control.adm_1D_MDK(SW_forceM,SW_forceD,SW_forceK);
 	// // Force_1D_control.adm_1D_init(0-Hadm_pos_cmd(i),0-Hadm_FT_data(i),dt);
@@ -942,7 +1187,13 @@ int main(int argc, char **argv)
 	isData_error = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_error.txt", "wt");
 	isData_Torque = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_Torque.txt", "wt");
 	isData_pr_cnt = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_pr_cnt.txt", "wt");
-	// isData1 = fopen("isdata1.txt","wt");
+	isData_PControl = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_PControl.txt", "wt");
+	isData_IControl = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_IControl.txt", "wt");
+	isData_DControl = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_DControl.txt", "wt");
+	isData_ft_output_cnt = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_ft_output_cnt.txt", "wt");
+	// isData_vel = fopen("/home/gene/catkin_ws/src/rec_gripper_rgmc/admit_test2/isData_vel.txt", "wt");
+
+	isData1 = fopen("isdata1.txt","wt");
 	// isData2 = fopen("isdata2.txt","wt");
 	// isData3 = fopen("isdata3.txt","wt");
 	// isData4 = fopen("isdata4.txt","wt");
@@ -977,14 +1228,18 @@ int main(int argc, char **argv)
 	}
 	rt_task_start(&print_task, &print_run, NULL);
 
-	char key_MODE=0;
-	while (key_MODE=getchar())
-	{
-		if(key_MODE == 'a')
-		{sched_yield();}
-		else if(key_MODE == 'q')
-		{break;}
+	// char key_MODE=0;
+	// while (key_MODE=getchar())
+	// {
+	// 	if(key_MODE == 'a')
+	// 	{sched_yield();}
+	// 	else if(key_MODE == 'q')
+	// 	{break;}
 		
+	// }
+	while (run)
+	{
+		sched_yield();
 	}
 
 	printf("Deleting realtime task...\n");
