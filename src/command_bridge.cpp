@@ -171,14 +171,14 @@ int main(int argc, char **argv)
     // ros::Publisher target_Position_pub = nh.advertise<std_msgs::Int16>("target_Position", 100);
     // ros::Publisher prismatic_length_pub = nh.advertise<std_msgs::Int16>("prismatic_length", 100);
     // ros::Publisher angle_of_rotation_pub = nh.advertise<std_msgs::Int16>("angle_of_rotation", 100);
-    ros::Publisher finger_grasping_command_pub = nh.advertise<rec_gripper_rgmc::finger_grasping_cmd>("finger_grasping_command", 100); // arduino
-    ros::Publisher finger_rotation_command_pub = nh.advertise<rec_gripper_rgmc::finger_rotation_cmd>("finger_rotation_command", 100);
-    ros::Publisher suction_command_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_command", 100);
-    ros::Publisher command_bridge_return_pub = nh.advertise<rec_gripper_rgmc::gripper_command>("return_command", 100);
-    // ros::Publisher initializing_pub = nh.advertise<std_msgs::Int16>("initializing", 100);
+    ros::Publisher finger_grasping_command_pub = nh.advertise<rec_gripper_rgmc::finger_grasping_cmd>("finger_grasping_command", 10); // arduino
+    ros::Publisher finger_rotation_command_pub = nh.advertise<rec_gripper_rgmc::finger_rotation_cmd>("finger_rotation_command", 10);
+    ros::Publisher suction_command_pub = nh.advertise<rec_gripper_rgmc::suction_cmd>("suction_command", 10);
+    ros::Publisher command_bridge_return_pub = nh.advertise<rec_gripper_rgmc::gripper_command>("return_command", 10);
+    // ros::Publisher initializing_pub = nh.advertise<std_msgs::Int16>("initializing", 10);
 
-    ros::Subscriber command_bridge_sub = nh.subscribe("total_command", 100, cmd_bridge_Callback);
-    ros::Subscriber finger_rotation_return_sub = nh.subscribe("finger_rotation_return", 100, finger_rotation_retrun_Callback);
+    ros::Subscriber command_bridge_sub = nh.subscribe("total_command", 10, cmd_bridge_Callback);
+    ros::Subscriber finger_rotation_return_sub = nh.subscribe("finger_rotation_return", 10, finger_rotation_retrun_Callback);
 
     ros::Rate loop_rate(10);
 
