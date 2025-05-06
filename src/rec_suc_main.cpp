@@ -73,7 +73,6 @@
 #include <eigen3/Eigen/Eigen>
 #include <eigen3/Eigen/Dense>
 
-
 // ROS
 #include <ros/ros.h>
 #include "std_msgs/Int16.h"
@@ -301,7 +300,6 @@ int jtraj_active[NUM_ELMO_DRIVER]={0,}; // 1 is actived
 
 double err_pos[NUM_ELMO_DRIVER] = {0,};
 double prev_err_pos[NUM_ELMO_DRIVER] = {0,};
-
 
 /*================Jogging Parameter===============*/
 

@@ -61,14 +61,14 @@ void cmd_bridge_Callback(const rec_gripper_rgmc::gripper_command::ConstPtr &msg)
     rotation_check_cmd = msg->rotation_check;
     grasping_check_cmd = msg->grasping_check;
 
-    // printf("suction_stroke_cmd: %d\n", suction_stroke_cmd);
-    // printf("suction_operation_cmd: %d\n", suction_operation_cmd);
-    // printf("finger_rotation_cmd: %d\n", finger_rotation_cmd);
-    // printf("grasping_width_cmd (obecjt): %d\n", grasping_width_cmd);        //object width
-    // printf("suction_check_cmd: %d\n", suction_check_cmd);
-    // printf("suction_operation_check_cmd: %d\n", suction_operation_check_cmd);
-    // printf("rotation_check_cmd: %d\n", rotation_check_cmd);
-    // printf("grasping_check_cmd: %d\n", grasping_check_cmd);
+    printf("suction_stroke_cmd: %d\n", suction_stroke_cmd);
+    printf("suction_operation_cmd: %d\n", suction_operation_cmd);
+    printf("finger_rotation_cmd: %d\n", finger_rotation_cmd);
+    printf("grasping_width_cmd (obecjt): %d\n", grasping_width_cmd);        //object width
+    printf("suction_check_cmd: %d\n", suction_check_cmd);
+    printf("suction_operation_check_cmd: %d\n", suction_operation_check_cmd);
+    printf("rotation_check_cmd: %d\n", rotation_check_cmd);
+    printf("grasping_check_cmd: %d\n", grasping_check_cmd);
 }
 void finger_rotation_retrun_Callback(const rec_gripper_rgmc::finger_rotation_cmd::ConstPtr &msg)
 {
