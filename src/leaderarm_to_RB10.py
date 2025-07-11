@@ -14,7 +14,7 @@ ADDR_PRESENT_POSITION = 132
 LEN_POSITION          = 4
 
 DEVICENAME      = '/dev/ttyUSB0'
-BAUDRATE        = 4000000
+BAUDRATE        = 1000000
 PROTOCOL_VERSION= 2.0
 DXL_IDS         = [1,2,3,4,5,6]
 READ_PERIOD     = 0.01  # seconds
@@ -125,15 +125,15 @@ class DynamixelToRB10:
             pos_calibrated = [
                 pos_deg[0]-180,
                 -pos_deg[1]+180,
-                -pos_deg[2]-60-20,
-                -pos_deg[3],
-                pos_deg[4]-180,
-                -pos_deg[5]+360
+                -pos_deg[2]-90,
+                -pos_deg[3]+360,
+                pos_deg[4]+180,
+                -pos_deg[5]
             ]
 
-
-
-
+                # -pos_deg[3],
+                # pos_deg[4]-180,
+                # -pos_deg[5]+360
 
 
 
@@ -143,12 +143,6 @@ class DynamixelToRB10:
             #         rospy.logerr(f"Discontinuity detected on joint {i+1}: prev={prev:.1f}°, curr={curr:.1f}°")
             #         emergency_stop(self)
             #         return
-
-
-
-
-
-
 
 
 

@@ -139,8 +139,8 @@ set(Yoon_filters_dir ${CMAKE_SOURCE_DIR}/rec_gripper_rgmc/include/Yoon_filters)
 set(Yoon_LIB Yoon_force_control Yoon_filters)
 
 add_subdirectory(${Yoon_force_control_dir})
-add_subdirectory(${Yoon_filters_dir})
-
+# add_subdirectory(${Yoon_filters_dir})
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/include/Yoon_filters)
 
 ###########
 ## Build ##
