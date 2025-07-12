@@ -18,12 +18,10 @@ packet = PacketHandler(PROTOCOL)
 port.openPort()
 port.setBaudRate(BAUDRATE)
 
+theta = np.loadtxt("gravity_params.csv", delimiter=",", skiprows=1, usecols=1)
 def g(q):
-    # 예시: 3-DOF 로봇의 중력 토크 함수
-    T1 = 2.0 * np.sin(q[0])
-    T2 = 1.5 * np.sin(q[1])
-    T3 = 0.8 * np.sin(q[2])
-    return np.array([T1, T2, T3])
+    T = theta * np.sin(q)
+    return T
 
 # ---- 제어 루프 ---- #
 while True:
