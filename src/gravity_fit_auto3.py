@@ -44,10 +44,11 @@ for dxl_id in DXL_IDS:
     ph.write1ByteTxRx(port, dxl_id, ADDR_TORQUE_ENABLE, 1)
 time.sleep(0.5)
 
-# === 모터별 초기 값, 상/하한 (counts 단위) ===
+# === 모터별 초기 값, 상/하한 (counts 단위) === do not change below
 initial_pos =  [3500, 1800, 0, 4080, 1000, 5000]
-lower_bounds = [3300, 1500, 300, 4400, 1200, 5300]
-upper_bounds = [3700, 2100, -300, 3700, 800, 4700]
+lower_bounds = [3300, 1500, -300, 4400, 1200, 5300]
+upper_bounds = [3700, 2100, 300, 3700, 800, 4700]
+# =========================================================
 
 # === GroupSyncRead 생성 ===
 grp_pos = GroupSyncRead(port, ph, ADDR_PRESENT_POSITION, LEN_POSITION)
@@ -69,7 +70,7 @@ tau_data = [[] for _ in DXL_IDS]
 print("Start moving & sampling... (Ctrl+C to stop)")
 try:
     t = 0.0
-    while True:
+    while t < 8:
         # 1) 목표 위치 업데이트 (사인파)
         for i, dxl_id in enumerate(DXL_IDS):
             amp = (upper_bounds[i] - lower_bounds[i]) / 2.0
@@ -101,7 +102,7 @@ try:
             tau_data[i].append(tau)
             currents.append(curr)
 
-        print("Currents (A):", ["{:.3f}".format(c) for c in currents])
+        print("t", "{:.2f}".format(t), "Currents (A):", ["{:.3f}".format(c) for c in currents])
 
         time.sleep(READ_PERIOD)
         t += READ_PERIOD
@@ -141,8 +142,6 @@ for i, dxl_id in enumerate(DXL_IDS):
     plt.legend()
     plt.grid()
 
-plt.show()
-
 # === 파라미터 저장 ===
 with open("gravity_params.csv", "w") as f:
     f.write("joint,theta_Nm\n")
@@ -150,3 +149,5 @@ with open("gravity_params.csv", "w") as f:
         f.write("{},{}\n".format(i+1, theta))
 
 print("Saved estimated parameters to gravity_params.csv")
+
+plt.show()
