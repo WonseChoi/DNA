@@ -131,6 +131,15 @@ class DynamixelToRB10:
                 -pos_deg[5]
             ]
 
+            # pos_calibrated = [
+            #     pos_deg[0]-180,
+            #     -pos_deg[1]+180,
+            #     -pos_deg[2]+180,
+            #     -pos_deg[3],
+            #     pos_deg[4]+180,
+            #     -pos_deg[5]+90
+            # ]
+
                 # -pos_deg[3],
                 # pos_deg[4]-180,
                 # -pos_deg[5]+360
