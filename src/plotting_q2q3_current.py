@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D  # 반드시 있어야 함
 
 # Load data
-q2_q3_data = np.load("q2_q3_positions_avg.npy")
-currents_data = np.load("q2_q3_currents_avg.npy")
+q2_q3_data = np.load("q2_q3_positions_smooth_temp_edited.npy")
+currents_data = np.load("q2_q3_currents_smooth_temp_edited.npy")
 
 # Link lengths (adjust as needed)
 l1 = 0.31

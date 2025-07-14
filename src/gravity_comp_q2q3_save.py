@@ -5,6 +5,7 @@ import time
 import math
 import numpy as np
 from dynamixel_sdk import PortHandler, PacketHandler, GroupSyncRead
+import matplotlib.pyplot as plt
 
 # Dynamixel 설정
 DEVICENAME = '/dev/ttyUSB0'
@@ -28,16 +29,48 @@ ADDR_GOAL_POSITION = 116
 # q3_waypoints = [2500, 3000, 3500, 3000, 2500,  3500]
 # q2_waypoints = [2400, 2200, 2100, 2000, 1900, 1800]
 # q3_waypoints = [2800, 3000, 3200, 3000, 3200, 3000]
-q2_waypoints = [2400, 2200, 2100, 2000, 1900, 1800,1900,2000,2100,2200,2400]
-q3_waypoints = [2800, 3000, 3200, 3000, 3200, 3000,3200,3000,3200,3000,2800]
+# q2_waypoints = [2400, 2200, 2100, 2000, 1900, 1800,1900,2000,2100,2200,2400]
+# q3_waypoints = [2800, 3000, 3200, 3000, 3200, 3000,3200,3000,3200,3000,2800]
+# q2_waypoints = [2500, 2400, 2250, 2350, 2050, 2150, 1800, 1600, 1700]
+# q3_waypoints = [2900, 3100, 3150, 3300, 3050, 3550, 3150, 3600, 2900]
+q2_waypoints = [2500, 2400, 2250, 2350, 2050, 2150, 1800, 1600, 1700, 1600, 1800, 2150, 2050, 2350, 2250, 2400, 2500]
+q3_waypoints = [2900, 3100, 3150, 3300, 3050, 3550, 3150, 3600, 2900, 3600, 3150, 3550, 3050, 3300, 3150, 3100, 2900]
 
 # Other joints fixed positions
 fixed_positions = {
     1: 3500,
-    4: 4080,
+    4: 1300,
     5: 1000,
     6: 5000
 }
+
+# Constants
+l1 = 0.31
+l2 = 0.28
+PI = np.pi
+
+# Convert encoder values to radians
+q2_rad = np.array(q2_waypoints) / 4096.0 * 2 * PI
+q3_rad = np.array(q3_waypoints) / 4096.0 * 2 * PI
+
+# Apply offsets
+q2_rad -= PI/2
+q3_rad -= PI
+
+# Forward kinematics
+x = l1 * np.cos(q2_rad) + l2 * np.cos(q2_rad + q3_rad)
+y = l1 * np.sin(q2_rad) + l2 * np.sin(q2_rad + q3_rad)
+
+# Plot
+plt.figure(figsize=(8,6))
+plt.plot(x, y, 'o-', label="Waypoint Trajectory")
+plt.xlabel("X [m]")
+plt.ylabel("Y [m]")
+plt.title("2D Cartesian Trajectory from Waypoints")
+plt.grid(True)
+plt.axis("equal")
+plt.legend()
+plt.show()
 
 # Trajectory parameters
 points_per_segment = 80  # Number of interpolated points between each waypoint

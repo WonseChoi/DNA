@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 
 # -------- 경로 수정 -----------
-q_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_positions_smooth_temp.npy"
-c_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_currents_smooth_temp.npy"
+q_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_positions_avg_edited.npy"
+c_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_currents_avg_edited.npy"
 # ------------------------------
 
 # 1) 로드

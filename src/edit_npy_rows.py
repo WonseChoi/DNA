@@ -4,11 +4,11 @@
 import numpy as np
 
 # ------------ 설정 ------------
-positions_file = "q2_q3_positions_smooth_temp_round.npy"
-currents_file  = "q2_q3_currents_smooth_temp_round.npy"
+positions_file = "q2_q3_positions_smooth_temp.npy"
+currents_file  = "q2_q3_currents_smooth_temp.npy"
 
-output_positions = "q2_q3_positions_avg_edited.npy"
-output_currents  = "q2_q3_currents_avg_edited.npy"
+output_positions = "q2_q3_positions_smooth_temp_edited.npy"
+output_currents  = "q2_q3_currents_smooth_temp_edited.npy"
 # ------------------------------
 
 # 1) Load files

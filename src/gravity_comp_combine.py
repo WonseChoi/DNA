@@ -7,11 +7,11 @@ import pandas as pd
 # ---------- 설정 ----------
 TOL_DECIMALS = 1  # binning precision
 
-q_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_positions_smooth_temp.npy"
-c_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_currents_smooth_temp.npy"
+q_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_positions_smooth_temp_round.npy"
+c_file = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_currents_smooth_temp_round.npy"
 
-out_q = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_positions_avg.npy"
-out_c = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_currents_avg.npy"
+out_q = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_positions_avg2.npy"
+out_c = "/home/gene/catkin_ws/src/rec_gripper_rgmc/src/q2_q3_currents_avg2.npy"
 # ---------------------------
 
 # 1) Load

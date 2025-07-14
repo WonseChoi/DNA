@@ -23,10 +23,13 @@ ADDR_OPERATING_MODE = 11
 MODE_CURRENT = 0
 ADDR_GOAL_CURRENT = 102
 LEN_GOAL_CURRENT = 2
+l1 = 0.31
+l2 = 0.28
+PI = np.pi
 
 # === 데이터 로드 ===
-q2_q3_data = np.load("q2_q3_positions_smooth.npy")  # shape (N,2)
-currents_data = np.load("q2_q3_currents_smooth.npy")  # shape (N,2)
+q2_q3_data = np.load("q2_q3_positions_smooth_temp_edited.npy")  # shape (N,2)
+currents_data = np.load("q2_q3_currents_smooth_temp_edited.npy")  # shape (N,2)
 print("Loaded q2_q3_data shape:", q2_q3_data.shape)
 print("Loaded currents_data shape:", currents_data.shape)
 
@@ -56,14 +59,14 @@ for dxl_id in DXL_IDS:
 print("Deploying gravity compensation... (Ctrl+C to stop)")
 
 # 커스텀 게인 (원하시면 조절)
-k_gain_2 = 0.6
-k_gain_3 = 1.3
+k_gain_2 = 0.50
+k_gain_3 = 1.2
 
 # Initialize previous currents
 prev_current2 = 0.0
 prev_current3 = 0.0
-alpha2 = 0.8  # Smoothing factor (0.0~1.0)
-alpha3 = 0.8  # Smoothing factor (0.0~1.0)
+alpha2 = 0.98  # Smoothing factor (0.0~1.0)
+alpha3 = 0.98  # Smoothing factor (0.0~1.0)
 # alpha2 = 0.65  # Smoothing factor (0.0~1.0)
 # alpha3 = 0.5  # Smoothing factor (0.0~1.0)
 
@@ -118,21 +121,54 @@ try:
         # Convert A->mA and clamp
         reg_current2 = int(max(min(filtered_current2 * 1000.0, 1193), -1193))
         reg_current3 = int(max(min(filtered_current3 * 1000.0, 1193), -1193))
-
-
-        if reg_current2 > -110:
-            reg_current2 = -110
+        
+        # if reg_current2 > -110:
+        #     reg_current2 = -110
+        if reg_current2 < -200:
+            reg_current2 = -200
         if q2_rad < 2.95:
             reg_current2 = -30
+            reg_current3 = -85
+        # if q2_rad > 4.4:
+        #     reg_current2 = -60
 
-        if reg_current3 < -200:
-            reg_current3 = -200
-        if q3_rad > 5.1:
-            reg_current3 = -120
+        if q2_rad > 3.80:
+            reg_current2 = int(reg_current2*1.2)
+            reg_current3 = int(reg_current3*0.7)
+
+        if reg_current3 < -100:
+            reg_current3 = int(reg_current3*0.8)
+            if reg_current3 < -115:
+                reg_current3 = -115
+        # if q3_rad > 5.1:
+        #     reg_current3 = -100
+        if reg_current3 > 80:
+            reg_current3 = 80
+
+        target_q2 = (2120.0 / 2048.0) * math.pi
+        target_q3 = (3500.0 / 2048.0) * math.pi
+        TOL = 0.05
+        # if abs(q2_rad - target_q2) < TOL*2 and abs(q3_rad - target_q3) < TOL*3:
+        #     reg_current2 = -50
+        #     reg_current3 = -50
+
+        if abs(q2_rad - 3.5) < TOL*2 and abs(q3_rad - 4.0) < TOL*3:
+            reg_current2 = int(reg_current2*0.8)
+
+        if q3_rad < 3.3:
+            reg_current3 = 60
+        if q2_rad < 2.6:
+            reg_current2 = 60
+
+        
+        # Forward kinematics 계산
+        x = l1 * math.cos(q2_rad- PI/2) + l2 * math.cos(q2_rad + q3_rad - PI*1.5)
+        y = l1 * math.sin(q2_rad- PI/2) + l2 * math.sin(q2_rad + q3_rad - PI*1.5)
+        # Joint angles
+        # 출력
+        print("x: %.3f m, y: %.3f m |q2: %.3f rad, q3: %.3f rad | Filtered currents: [%.3f, %.3f] A" %
+            (x, y, q2_rad, q3_rad,filtered_current2, filtered_current3), reg_current2, reg_current3)
             
-        print("q2: %.3f rad, q3: %.3f rad | Filtered currents: [%.3f, %.3f] A" %
-            (q2_rad, q3_rad, filtered_current2, filtered_current3), reg_current2, reg_current3)
-
         # Apply to q2, q3
         ph.write2ByteTxRx(port, 2, ADDR_GOAL_CURRENT, reg_current2)
         ph.write2ByteTxRx(port, 3, ADDR_GOAL_CURRENT, reg_current3)
