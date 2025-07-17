@@ -129,8 +129,8 @@ try:
         if q2_rad < 2.95:
             reg_current2 = -30
             reg_current3 = -85
-        # if q2_rad > 4.4:
-        #     reg_current2 = -60
+        if q2_rad > 4.0:
+            reg_current2 = reg_current2*0.9
 
         if q2_rad > 3.80:
             reg_current2 = int(reg_current2*1.2)
@@ -138,8 +138,8 @@ try:
 
         if reg_current3 < -100:
             reg_current3 = int(reg_current3*0.8)
-            if reg_current3 < -115:
-                reg_current3 = -115
+            if reg_current3 < -110:
+                reg_current3 = -110
         # if q3_rad > 5.1:
         #     reg_current3 = -100
         if reg_current3 > 80:

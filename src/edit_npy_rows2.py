@@ -30,7 +30,7 @@ for idx in range(q.shape[0]):
         c[idx,1],
     ))
 
-# 4) Delete rows where cur_q2 < -0.43
+# 4) Delete rows where cur_q2 < -0.45
 mask = c[:,0] >= -0.45
 num_deleted = np.sum(~mask)
 
