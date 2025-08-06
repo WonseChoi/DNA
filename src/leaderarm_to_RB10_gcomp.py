@@ -93,7 +93,7 @@ class LeaderArmTeleop:
         # Set modes: q2/q3 to current mode
         for dxl_id in DXL_IDS:
             self.ph.write1ByteTxRx(self.port, dxl_id, ADDR_TORQUE_ENABLE, 0)
-            if dxl_id in [2,3,5]:
+            if dxl_id in [2,3]:
                 self.ph.write1ByteTxRx(self.port, dxl_id, ADDR_OPERATING_MODE, MODE_CURRENT)
                 self.ph.write1ByteTxRx(self.port, dxl_id, ADDR_TORQUE_ENABLE, 1)
             else:
@@ -163,11 +163,11 @@ class LeaderArmTeleop:
 
             # Convert angles to RB10 joint positions
             pos_calibrated = [
-                pos_deg[0]-180,
+                pos_deg[0],
                 -pos_deg[1]+180,
                 -pos_deg[2]+180,
                 -pos_deg[3]+360,
-                pos_deg[4]+180,
+                pos_deg[4]+180-45,
                 -pos_deg[5]+90
             ]
             cmd_pos = [max(-POS_LIMIT, min(POS_LIMIT, p)) for p in pos_calibrated]

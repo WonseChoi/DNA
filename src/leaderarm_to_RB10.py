@@ -121,15 +121,23 @@ class DynamixelToRB10:
                 pos_deg.append(deg)
 
 
-            
             pos_calibrated = [
-                pos_deg[0]-180,
+                pos_deg[0],
                 -pos_deg[1]+180,
-                -pos_deg[2]-90,
-                -pos_deg[3]+360,
-                pos_deg[4]+180,
-                -pos_deg[5]
+                -pos_deg[2]+180,
+                -pos_deg[3],
+                pos_deg[4]+180-45,
+                -pos_deg[5]+90
             ]
+            
+            # pos_calibrated = [
+            #     pos_deg[0]-180,
+            #     -pos_deg[1]+180,
+            #     -pos_deg[2]-90,
+            #     -pos_deg[3]+360,
+            #     pos_deg[4]+180,
+            #     -pos_deg[5]
+            # ]
 
             # pos_calibrated = [
             #     pos_deg[0]-180,
@@ -144,24 +152,24 @@ class DynamixelToRB10:
                 # pos_deg[4]-180,
                 # -pos_deg[5]+360
 
+            #When pos_calibrated has been modified, the code below should be updated accordingly.!!
 
+            if pos_calibrated == [0.0, 180.0, 180.0, 0.0, 135.0, 90.0]:
+                print("[WARNING] Default pose detected, skipping sendCommand.")
+            else:
+                cmd_pos = [max(-POS_LIMIT, min(POS_LIMIT, p)) for p in pos_calibrated]
+                sendCommand(
+                    "move_servo_j(jnt[{:.3f}, {:.3f}, {:.3f}, {:.3f}, {:.3f}, {:.3f}],0.010,0.1,0.02,0.2)".format(
+                        *cmd_pos
+                    )
+                )
+                print("pos_deg", pos_calibrated)
 
-            # jump limit
-            # for i, (prev, curr) in enumerate(zip(self.prev_cmd_pos, pos_calibrated)):
-            #     if abs(curr - prev) > MAX_JUMP:
-            #         rospy.logerr(f"Discontinuity detected on joint {i+1}: prev={prev:.1f}°, curr={curr:.1f}°")
-            #         emergency_stop(self)
-            #         return
-
-
-
-            cmd_pos = [max(-POS_LIMIT, min(POS_LIMIT, p)) for p in pos_calibrated]
-
-            sendCommand(
-            "move_servo_j(jnt[{:.3f}, {:.3f}, {:.3f}, {:.3f}, {:.3f}, {:.3f}],0.010,0.1,0.02,0.2)".format(
-                *cmd_pos)
-            )
-            print('pos_deg', pos_calibrated)
+            # 사용자 입력으로 루프 종료
+            # user_input = raw_input("Press Enter to continue or type 'q' to quit: ")
+            # if user_input.strip().lower() == 'q':
+            #     print("Quitting loop.")
+            #     break
 
             self.rate.sleep()
 
